@@ -1,0 +1,15 @@
+Queue	Role	Main six	Ordering rule
+scRIVE	Proposed method	Yes	Greedy facility, global-class and donor-stratified coverage (0.50, 0.30, 0.20).
+FacilityLocation	Primary comparator	Yes	Greedy coverage of the same sparse 32-neighbour graph; facility term alone.
+DirectFine	Baseline	Yes	Descending fixed review priority using anchor mass, known-state evidence, recurrence, compactness and size.
+EntropyQueue	Baseline	Yes	Descending group posterior entropy.
+CoreSetKCenter	Baseline	Yes	Deterministic farthest-first traversal in the Hellinger representation.
+GreedyLargest	Baseline	Yes	Descending number of cells per group.
+RandomSingleton_mean100	Random reference	No	Mean of 100 seeded permutations of the fixed groups; not one deterministic queue.
+PredictedClassRoundRobin	Post hoc heuristic	No	Cycle through predicted classes, starting with low query mass; within strata use maximum posterior, size and ID.
+DonorClassRoundRobin	Post hoc heuristic	No	Round robin over strata defined by donor and predicted class.
+GlobalOnly	Internal variant	No	Global-class term only.
+DonorOnly	Internal variant	No	Donor-stratified class term only.
+FacilityGlobal	Internal variant	No	Facility and global-class terms; omit donor-stratified coverage.
+FacilityDonor	Internal variant	No	Facility and donor-stratified terms; omit global-class coverage.
+GlobalDonor	Internal variant	No	Global and donor-stratified terms; omit facility coverage.

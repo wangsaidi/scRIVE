@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: Please cite this software when using scRIVE.
+title: 'scRIVE: certified donor-aware review prioritization'
+type: software
+version: 1.1.0
+date-released: 2026-11-08
+license: BSD-3-Clause
+authors:
+- family-names: Wang
+  given-names: Saidi
+  email: saidiwang@henu.edu.cn
+- family-names: Li
+  given-names: Yongle
+- family-names: Sun
+  given-names: Zhihui
+- family-names: Wu
+  given-names: Chunrong
+  email: Chunrong.Wu@henu.edu.cn
+- family-names: Jiao
+  given-names: Di
+  email: jiaodi528625@163.com

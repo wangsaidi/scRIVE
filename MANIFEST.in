@@ -1,0 +1,9 @@
+include CITATION.cff CONTRIBUTING.md
+include scripts/verify_release.py
+recursive-include docs *.md
+recursive-include examples *.py *.csv
+recursive-include provenance *.json
+recursive-include tests *.py
+
+include provenance/original_citation.cff DATA_CREDITS.md
+prune reproducibility

@@ -1,0 +1,7 @@
+Atlas ID	Atlas	Analysis role	Source cells	Registered donors	Evaluated query cells	Query donors	Query units
+C04	Human Cell Landscape	final-method development	599926	57	32000	57	4
+C19	Human oral mucosal atlas	locked external evaluation	87000	28	32000	28	4
+C09	Adult human kidney atlas	retrospective descriptive robustness	304652	67	17280	17	1
+C17	Adult human heart atlas	retrospective descriptive robustness	486134	14	69120	14	4
+C11	Colorectal cancer atlas	retrospective descriptive robustness	370115	62	17280	16	1
+C14	Human skeletal-muscle ageing atlas	retrospective descriptive robustness	183161	17	17280	5	1

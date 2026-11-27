@@ -1,0 +1,2 @@
+# Preserve the byte-level digest of the archived source-data rights record.
+version_rights_evidence.json -text

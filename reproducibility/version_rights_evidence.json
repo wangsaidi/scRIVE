@@ -1,0 +1,361 @@
+{
+  "reviewed_on": "2026-11-27",
+  "policy": "https://cellxgene.cziscience.com/docs/032__Contribute%20and%20Publish%20Data",
+  "scope": "public Discover deposits; license taken from policy, not an inferred API license field",
+  "policy_html_sha256": "c7f3232c9e5301130654b05bc1bf78d0f4a45791991ce5c9670f521ed19db0d4",
+  "figshare_7235471_v4": {
+    "doi": "10.6084/m9.figshare.7235471.v4",
+    "license": {
+      "value": 1,
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "datasets": [
+    {
+      "atlas": "C04",
+      "study_doi": "10.1038/s41586-020-2157-4",
+      "title": "Construction of a human cell landscape at single-cell level",
+      "source_cells": 599926,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/c56bbdc0-14cd-4a26-9b3b-a6143bca0bd4",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/f56c02aa-01c0-4fe0-b0ef-7a92bdba5a29",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "c56bbdc0-14cd-4a26-9b3b-a6143bca0bd4",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/f56c02aa-01c0-4fe0-b0ef-7a92bdba5a29.h5ad",
+      "verified_local_h5ad_sha256": "e58b68409748f8304824151f038a096675bcef65c0db6830e93e72c43e236639",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1038/s41586-020-2157-4 Dataset Version: https://datasets.cellxgene.cziscience.com/f56c02aa-01c0-4fe0-b0ef-7a92bdba5a29.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/38833785-fac5-48fd-944a-0f62a4c23ed1",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "citation",
+        "is_pre_analysis",
+        "organism",
+        "organism_ontology_term_id",
+        "rank_genes_groups",
+        "schema_reference",
+        "schema_version",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "Human Cell Landscape",
+          "link_type": "OTHER",
+          "link_url": "https://db.cngb.org/HCL/"
+        },
+        {
+          "link_name": "HCL Github",
+          "link_type": "OTHER",
+          "link_url": "https://github.com/ggjlab/HCL/"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://figshare.com/articles/HCL_DGE_Data/7235471"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "http://cells.ucsc.edu/?ds=human-cellular-landscape"
+        },
+        {
+          "link_name": "",
+          "link_type": "PROTOCOL",
+          "link_url": "http://mccarrolllab.org/dropseq/"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://github.com/ggjlab/scHCL/"
+        },
+        {
+          "link_name": "GSE134355",
+          "link_type": "RAW_DATA",
+          "link_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE134355"
+        },
+        {
+          "link_name": "",
+          "link_type": "RAW_DATA",
+          "link_url": "https://explore.data.humancellatlas.org/projects/1fac187b-1c3f-41c4-b6b6-6a9a8c0489d1"
+        }
+      ]
+    },
+    {
+      "atlas": "C09",
+      "study_doi": "10.1038/s41586-023-05769-3",
+      "title": "Integrated Single-nucleus and Single-cell RNA-seq of the Adult Human Kidney",
+      "source_cells": 304652,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/379e9a9b-8436-496f-9370-042491bc27d6",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/4cd166f1-ef51-4137-869d-0a3688bc2bc8",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "379e9a9b-8436-496f-9370-042491bc27d6",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/4cd166f1-ef51-4137-869d-0a3688bc2bc8.h5ad",
+      "verified_local_h5ad_sha256": "e582fdbe0658dc846106f68e56d967aa550e51083466935d51cb66767c9bc9d2",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1038/s41586-023-05769-3 Dataset Version: https://datasets.cellxgene.cziscience.com/4cd166f1-ef51-4137-869d-0a3688bc2bc8.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/bcb61471-2a44-4d00-a0af-ff085512674c",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "citation",
+        "is_pre_analysis",
+        "organism",
+        "organism_ontology_term_id",
+        "schema_reference",
+        "schema_version",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "KPMP",
+          "link_type": "DATA_SOURCE",
+          "link_url": "https://www.kpmp.org/"
+        },
+        {
+          "link_name": "GSE169285",
+          "link_type": "OTHER",
+          "link_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE169285"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://atlas.kpmp.org/explorer"
+        },
+        {
+          "link_name": "Single-Nucleus RNA-Sequencing",
+          "link_type": "PROTOCOL",
+          "link_url": "https://www.protocols.io/view/10x-genomics-single-nucleus-rna-sequencing-for-tra-86khzcw"
+        },
+        {
+          "link_name": "Isolation of single nuclei from solid tissues",
+          "link_type": "PROTOCOL",
+          "link_url": "http://dx.doi.org/10.17504/protocols.io.ufketkw"
+        },
+        {
+          "link_name": "HuBMAP",
+          "link_type": "DATA_SOURCE",
+          "link_url": "https://hubmapconsortium.org/"
+        },
+        {
+          "link_name": "Single-Cell RNA-Sequencing",
+          "link_type": "PROTOCOL",
+          "link_url": "https://www.protocols.io/view/single-cell-rna-sequencing-scrna-seq-7dthi6n"
+        },
+        {
+          "link_name": "Preparation of Adult Human Kidney Tissue for Single Nucleus RNA-seq and Other Multiomics Studies",
+          "link_type": "PROTOCOL",
+          "link_url": "https://www.protocols.io/view/preparation-of-adult-human-kidney-tissue-for-singl-yxmvm78xbv3p/v1"
+        },
+        {
+          "link_name": "GSE183279",
+          "link_type": "RAW_DATA",
+          "link_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183279"
+        },
+        {
+          "link_name": "Atlas Version 1.5",
+          "link_type": "OTHER",
+          "link_url": "https://cellxgene.cziscience.com/collections/0f528c8a-a25c-4840-8fa3-d156fa11086f"
+        },
+        {
+          "link_name": "Atlas Version 2.0",
+          "link_type": "OTHER",
+          "link_url": "https://cellxgene.cziscience.com/collections/9c9d04c4-8899-417f-bb6f-6107dcadf14f"
+        }
+      ]
+    },
+    {
+      "atlas": "C11",
+      "study_doi": "10.1016/j.cell.2021.08.003",
+      "title": "All Cells",
+      "source_cells": 370115,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/11c93fad-1f3f-4327-98a7-b01723504c2d",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/3d1f3641-5755-47e2-b797-10317d33fe32",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "11c93fad-1f3f-4327-98a7-b01723504c2d",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/3d1f3641-5755-47e2-b797-10317d33fe32.h5ad",
+      "verified_local_h5ad_sha256": "5dbbcceb50e651bafc7860573762c27bbc554c7b84300da4865ac09b0ce203a7",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1016/j.cell.2021.08.003 Dataset Version: https://datasets.cellxgene.cziscience.com/3d1f3641-5755-47e2-b797-10317d33fe32.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/4d82bd8e-8827-410b-8fc7-685b7dd92585",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "citation",
+        "default_embedding",
+        "is_pre_analysis",
+        "organism",
+        "organism_ontology_term_id",
+        "schema_reference",
+        "schema_version",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "Broad Institute Single Cell Portal",
+          "link_type": "DATA_SOURCE",
+          "link_url": "https://singlecell.broadinstitute.org/single_cell/study/SCP1162/human-colon-cancer-atlas-c295#study-visualize"
+        },
+        {
+          "link_name": "CRC Immune Hubs",
+          "link_type": "OTHER",
+          "link_url": "https://broad.io/crchubs"
+        },
+        {
+          "link_name": "GSE178341",
+          "link_type": "OTHER",
+          "link_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178341"
+        },
+        {
+          "link_name": "dbGAP",
+          "link_type": "RAW_DATA",
+          "link_url": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002407"
+        },
+        {
+          "link_name": "HCA",
+          "link_type": "OTHER",
+          "link_url": "https://explore.data.humancellatlas.org/projects/6f03e4ad-9305-4bfa-a5b6-929ffb1d94bd"
+        }
+      ]
+    },
+    {
+      "atlas": "C14",
+      "study_doi": "10.1038/s43587-024-00613-3",
+      "title": "Human muscle cells and nuclei",
+      "source_cells": 183161,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/4f0f4d35-092f-4437-9150-96f3454a6ac4",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/5fd93c55-8047-48fb-905c-6ef2f7767483",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "4f0f4d35-092f-4437-9150-96f3454a6ac4",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/5fd93c55-8047-48fb-905c-6ef2f7767483.h5ad",
+      "verified_local_h5ad_sha256": "1ed4db016c1c93c7032a94d4a1cdfc5b72666134b93e9d877ea68f3edcdd5620",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1038/s43587-024-00613-3 Dataset Version: https://datasets.cellxgene.cziscience.com/5fd93c55-8047-48fb-905c-6ef2f7767483.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/2d40e6a7-f2fd-49ba-9db9-6b97e4c6dad5",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "citation",
+        "default_embedding",
+        "is_pre_analysis",
+        "organism",
+        "organism_ontology_term_id",
+        "schema_reference",
+        "schema_version",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://www.muscleageingcellatlas.org/"
+        },
+        {
+          "link_name": "E-MTAB-13874",
+          "link_type": "RAW_DATA",
+          "link_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-13874"
+        }
+      ]
+    },
+    {
+      "atlas": "C17",
+      "study_doi": "10.1038/s41586-020-2797-4",
+      "title": "All \u2014 Cells of the adult human heart",
+      "source_cells": 486134,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/aa697d95-d43f-46a5-829e-3e152746d36e",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/49312f8c-a75a-4672-9c8a-9078acd35bdb",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "aa697d95-d43f-46a5-829e-3e152746d36e",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/49312f8c-a75a-4672-9c8a-9078acd35bdb.h5ad",
+      "verified_local_h5ad_sha256": "e0489ee764d2e5430dc26320afe4feeb4b92e5287c0fe05124b3cc4631871230",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1038/s41586-020-2797-4 Dataset Version: https://datasets.cellxgene.cziscience.com/49312f8c-a75a-4672-9c8a-9078acd35bdb.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/b52eb423-5d0d-4645-b217-e1c6d38b2e72",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "cell_type_original_colors",
+        "citation",
+        "is_pre_analysis",
+        "organism",
+        "organism_ontology_term_id",
+        "schema_reference",
+        "schema_version",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://cells.ucsc.edu/?ds=heart-cell-atlas"
+        },
+        {
+          "link_name": "ERP123138",
+          "link_type": "RAW_DATA",
+          "link_url": "https://www.ebi.ac.uk/ena/browser/view/ERP123138"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://support.10xgenomics.com/spatial-gene-expression/datasets/1.1.0/V1_Human_Heart"
+        },
+        {
+          "link_name": "",
+          "link_type": "RAW_DATA",
+          "link_url": "https://explore.data.humancellatlas.org/projects/ad98d3cd-26fb-4ee3-99c9-8a2ab085e737"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=heartCellAtlas&position=default"
+        },
+        {
+          "link_name": "",
+          "link_type": "LAB_WEBSITE",
+          "link_url": "http://www.teichlab.org/"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://github.com/cartal/HCA_Heart"
+        },
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://www.heartcellatlas.org/"
+        }
+      ]
+    },
+    {
+      "atlas": "C19",
+      "study_doi": "10.1016/j.cpblue.2026.100007",
+      "title": "Mucosal Atlas",
+      "source_cells": 87000,
+      "collection_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/collection_versions/858b9fb4-f22e-4b24-bd4c-b80fa95a2d5f",
+      "dataset_endpoint": "https://api.cellxgene.cziscience.com/curation/v1/dataset_versions/072148e6-b563-44cf-a1b2-8162fa4b107c",
+      "pinned_collection_contains_dataset_version": true,
+      "public_visibility": "PUBLIC",
+      "standalone_api_collection_version": "3bf290d1-f880-4b55-a377-bb0937c32055",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/072148e6-b563-44cf-a1b2-8162fa4b107c.h5ad",
+      "verified_local_h5ad_sha256": "b6e2a9094ece2d171288af2428e1c6087e9c674fdc5bc1dbc820fa21fef8052f",
+      "citation_in_h5ad": "Publication: https://doi.org/10.1016/j.cpblue.2026.100007 Dataset Version: https://datasets.cellxgene.cziscience.com/072148e6-b563-44cf-a1b2-8162fa4b107c.h5ad curated and distributed by CZ CELLxGENE Discover in Collection: https://cellxgene.cziscience.com/collections/065ad318-59fd-4f8c-b4b1-66caa7665409",
+      "license_fields_in_dataset_response": [],
+      "uns_keys": [
+        "Study_pi",
+        "X_name",
+        "ancestry_colors",
+        "batch_condition",
+        "celltype_colors",
+        "citation",
+        "default_embedding",
+        "is_pre_analysis",
+        "niche_colors",
+        "organism",
+        "organism_ontology_term_id",
+        "sample_id_colors",
+        "schema_reference",
+        "schema_version",
+        "study_colors",
+        "study_pi",
+        "title"
+      ],
+      "collection_source_links": [
+        {
+          "link_name": "",
+          "link_type": "OTHER",
+          "link_url": "https://github.com/Loci-lab/Oral-Craniofacial-Atlas"
+        }
+      ]
+    }
+  ]
+}

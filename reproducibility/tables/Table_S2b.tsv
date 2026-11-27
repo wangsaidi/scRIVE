@@ -1,0 +1,12 @@
+Item	Definition
+Review action	One intact donor-indexed semantic group. Each queue orders the same groups once; a prefix defines the budget.
+Group budget	At the 20% endpoint review ceil(0.20 x number of groups). Group counts are identical across methods within a unit; cell counts need not be.
+Encounter vs coverage	Encounter = any target cell. Coverage = at least one reviewed group with at least five target cells constituting at least half of that group.
+Oral rare eligibility	Full positive-library query population, before subsampling: prevalence 0.0005 to 0.02, at least 30 cells, at least three donors, at least five cells in each of at least two donors.
+Oral common eligibility	Nonexcluded labels with prevalence above 0.02. Eligibility is fixed before queue scoring; no qualifying group does not imply biological absence.
+First qualifying rank	One-based group index; no qualifying group gives no numerical rank. Do not replace a missing rank by the last observed rank.
+Real-atlas recall AUC	Macro label recall at group-budget fractions 0.05, 0.10, 0.20, 0.30, 0.40, 0.60, 0.80. Include origin, trapezoidal integral divided by 0.80; unitless (0 to 1), not ROC AUC.
+Oral difference and safety	scRIVE minus named comparator. Four folds equally weighted. Common AUC margin -0.02; the descriptive all-fold point margin is not statistical noninferiority.
+Donor-resolvable endpoint	Each donor contributes only labels with a qualifying action for that donor. Global group-budget denominators and competition across donors are retained.
+Retrospective heart	For atlas-level AUC, first average the four fold AUCs. For the four-atlas summary, weight the four atlas means equally, not the seven execution units.
+Simulation scope	Scenario-specific budgets and alias meanings are given in S5; do not compare simulated AUC points (0 to 100) directly with real-atlas AUC values (0 to 1).

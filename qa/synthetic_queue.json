@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "order_indices": [
+    9,
+    0,
+    3,
+    1,
+    2,
+    4,
+    7,
+    6,
+    5,
+    8
+  ],
+  "certificate": {
+    "group_count": 10,
+    "class_count": 3,
+    "donor_count": 3,
+    "neighbor_count": 10,
+    "rarity_exponent": 0.0,
+    "global_class_weight": 0.3,
+    "donor_class_weight": 0.2,
+    "facility_weight": 0.5,
+    "class_mass_pseudocount": 2.0,
+    "ordered_group_ids": [
+      "D3:G4",
+      "D2:G1",
+      "D1:G2",
+      "D1:G1",
+      "D2:G2",
+      "D3:G1",
+      "D3:G2",
+      "D2:G3",
+      "D1:G3",
+      "D3:G3"
+    ],
+    "marginal_gains": [
+      0.556139596249295,
+      0.13049089342992448,
+      0.08400900553692757,
+      0.05819154432100582,
+      0.018132431090943556,
+      0.017212397186001965,
+      0.015182710329654635,
+      0.011162081617351757,
+      0.011034723596695608,
+      0.010222394419977441
+    ],
+    "objective_values": [
+      0.556139596249295,
+      0.6866304896792195,
+      0.770639495216147,
+      0.8288310395371529,
+      0.8469634706280964,
+      0.8641758678140984,
+      0.8793585781437531,
+      0.8905206597611048,
+      0.9015553833578005,
+      0.9117777777777779
+    ],
+    "query_class_mass": [
+      8.149999999999999,
+      6.21,
+      6.64
+    ],
+    "normalized_class_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "all_groups_emitted_once": true,
+    "objective_monotone": true,
+    "greedy_marginals_nonincreasing": true,
+    "input_sha256": "5a2bac290d7d382386ae227db2f63c83b4867bb25e5525de51773d7eecf76a9c",
+    "sequence_sha256": "5652945c04e2fc5e2fcfd29c9190d86a43894f70ad74119c98ab47047bd14db9"
+  }
+}

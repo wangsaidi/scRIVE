@@ -1,0 +1,65 @@
+# scRIVE
+
+scRIVE orders intact, donor-local groups from a single-cell atlas for expert review.
+It takes group sizes, donor IDs and reference-class probabilities and returns one
+deterministic queue. A larger review budget takes a longer prefix of that same
+queue. scRIVE does not cluster cells, generate reference predictions or call novel cell types.
+
+[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduce the paper](reproducibility/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software](CITATION.cff)
+
+## Install and run
+
+Start at the root of an extracted source archive or Git checkout, with Python 3.10+
+in an activated virtual environment. The example requires no atlas download.
+
+```sh
+python -m pip install .
+python examples/prepare_npz.py examples/cells.csv run/groups.npz
+scrive-order run/groups.npz run/queue.json
+python examples/review.py run/groups.npz --check run/queue.json
+```
+
+The example is **synthetic**: 21 cells, 10 groups and 3 donors. At a 20% group
+budget the first two groups should be **D3:G4** and **D2:G1**. The last command
+checks the entire saved queue against the Python API. Output paths must be new;
+to inspect an existing run, repeat only the last command.
+
+## Python interface
+
+```python
+import numpy as np
+from scrive import build_scrive_order
+
+with np.load("run/groups.npz", allow_pickle=False) as data:
+    plan = build_scrive_order(data["probabilities"], data["group_sizes"],
+                              data["group_ids"].tolist(), data["donor_ids"].tolist())
+cert = plan.certificate
+assert cert.all_groups_emitted_once and cert.objective_monotone
+print(cert.ordered_group_ids[:2], cert.sequence_sha256)
+```
+
+For your own data, align the cells and their reference predictions by cell ID.
+Supply an `n_groups x n_classes` nonnegative probability matrix with positive
+row sums, positive group sizes, unique stable group IDs and one donor per group.
+Do not construct these inputs from held-out outcome labels. Join the emitted
+group IDs, not their positional indices, to downstream annotations.
+
+The locked objective assigns weights of 0.50 to facility coverage, 0.30 to global
+class coverage and 0.20 to within-donor class coverage. The certificate checks
+the greedy queue against this objective; it does not certify biological recall.
+For method constants and provenance see the [method lock](provenance/scrive_method_lock_v1.json).
+
+## Software and evidence
+
+| Task | Start here |
+| --- | --- |
+| Work through the example and inspect the certificate | [Worked tutorial](docs/TUTORIAL.zh-CN.md) |
+| Locate the original atlas, DOI, version and file checksum | [Dataset registry](reproducibility/datasets.tsv) |
+| Inspect numerical results without Excel | [Supplementary table index](reproducibility/tables/CONTENTS.tsv) |
+| Replay four real queues, check S3, or redraw the figures | [Reproduction guide](reproducibility/README.md) |
+| Build a wheel from the sdist and test a clean installation | `python scripts/verify_release.py` |
+
+The software distribution is `scrive-review` version 1.1.0; the Python import is
+`scrive`. Install from this source tree. The [BSD-3-Clause license](LICENSE)
+applies to software, not to third-party atlas data. Keep the [six-atlas credit and license notice](DATA_CREDITS.md) with derived data and figures. See [data and attribution](reproducibility/README.md#data-and-attribution)
+for the boundary between code, processed measurements and original accessions.

@@ -1,0 +1,103 @@
+Field	Sections	Units or type	Interpretation
+AUC	S4a,S4b	0-1	Normalized area under recall versus group budget for the specified label family, not ROC AUC.
+Analysis role	S1a	Design	Development, locked external evaluation, or retrospective description; roles are not interchangeable.
+Assay metadata	S1d	Provenance	Published atlas or paper metadata, assay description, or slot holding source counts, from the deposited registry.
+At optimum	S5d	Count / flag	Number of instances attaining the archived optimum within tolerance, or the instance-level match flag.
+Atlas	S1a,S4a,S4b	Identifier	Internal dataset ID, fold-specific evaluation identifier or named source atlas.
+Atlas ID	S1a,S1b,S1c,S1d	Identifier	Internal dataset ID, fold-specific evaluation identifier or named source atlas.
+Atlases without a hit	S5a	Atlas count	Independent simulated replicates per setting or replicates lacking a first qualifying target group.
+Bias-corrected delta	S3c	AUC difference	scRIVE minus comparator; equal-fold, individual fold, full-data or jackknife estimate according to the column.
+Budget rule	S3c	Sensitivity	Donor deletion changes the retained action count or retains the original denominator. Pseudovalues count deleted-donor clusters.
+CELLxGENE URL	S1c	Provenance	Public atlas record, accession-specific download URL, or SHA-256 of the registered H5AD.
+Collection ID	S1c	Accession	CELLxGENE dataset or collection identifier; version fields pin the archived record.
+Collection version	S1c	Accession	CELLxGENE dataset or collection identifier; version fields pin the archived record.
+Common AUC	S2c,S4c	0-1	Normalized area under recall versus group budget for the specified label family, not ROC AUC.
+Common delta	S4c	AUC difference	Named method minus FacilityLocation; worst fold is the minimum of the four common-state fold differences.
+Common one-sided 95% lower	S3c	AUC difference	S3c: two-sided t limits on the mean of 28 within-fold jackknife pseudovalues (27 df). The one-sided lower bound is a common-state safety diagnostic under the retained-count rule only.
+Contrast reference	S3d,S3e	Comparator	S3d uses FacilityLocation. S3e uses the named two-term objective variant; both sections compute full scRIVE minus reference.
+Dataset ID	S1c	Accession	CELLxGENE dataset or collection identifier; version fields pin the archived record.
+Dataset version	S1c	Accession	CELLxGENE dataset or collection identifier; version fields pin the archived record.
+Decoy fraction	S5b	Fraction, 0-1	Simulated rare-state prevalence or fraction of misleading decoy groups in the specified experiment.
+Definition	S2b	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Delta vs facility	S4a,S4b	AUC difference	Named method minus FacilityLocation; worst fold is the minimum of the four common-state fold differences.
+Donor 95% lower	S3d,S3e	AUC difference	S3d,e: unadjusted two-sided t interval on paired donor differences, conditional on the frozen pipeline and donor-resolvable labels. Not a fold-level confidence interval.
+Donor 95% upper	S3d,S3e	AUC difference	S3d,e: unadjusted two-sided t interval on paired donor differences, conditional on the frozen pipeline and donor-resolvable labels. Not a fold-level confidence interval.
+Donors per target	S5a	Design setting	Number of donors representing a target or programmed posterior evidence parameter; these are not measured outcomes.
+Earlier targets	S5a	Target count	Comparative rank of scRIVE versus facility-only. Two target instances per paired atlas; these are not independent replicates.
+Eligible states	S3b,S4a	Count	All queue actions, actions in the budget, states eligible for that family, or eligible states with a qualifying action in the prefix.
+Enumerated subsets	S5f	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Evaluable donors	S3d,S3e	Donor count / AUC difference	Donor mean conditions on locally resolvable labels. Fold-wide mean uses all eligible labels in the fold. See each section for comparator.
+Evaluated query cells	S1a,S1b	Evaluation count	Selected query cells/nuclei, represented query donors, or evaluation units; excludes reference and calibration roles.
+Facility-only AUC points	S5b	0-100 scale	Stress-simulation normalized recall AUC in points; difference is scRIVE minus facility-only, not a relative percent.
+FacilityLocation AUC	S3a,S3b	0-1	Normalized area under recall versus group budget for the specified label family, not ROC AUC.
+Fold sign P	S3a	Probability	Exact two-sided sign test of the paired nonzero fold contrasts; no cell-level replication.
+Folds	S3a	Fold count	Total paired query folds, number with a positive contrast, or number entering the nonzero-fold sign test.
+Full-data delta	S3c	AUC difference	scRIVE minus comparator; equal-fold, individual fold, full-data or jackknife estimate according to the column.
+Group budget	S5d,S5f	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Groups reviewed	S4a	Count	All queue actions, actions in the budget, states eligible for that family, or eligible states with a qualifying action in the prefix.
+H5AD SHA-256	S1c	Provenance	Public atlas record, accession-specific download URL, or SHA-256 of the registered H5AD.
+H5AD URL	S1c	Provenance	Public atlas record, accession-specific download URL, or SHA-256 of the registered H5AD.
+Instance	S5f	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Instances	S5d,S5e	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Item	S2b	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Jackknife 95% lower	S3c	AUC difference	S3c: two-sided t limits on the mean of 28 within-fold jackknife pseudovalues (27 df). The one-sided lower bound is a common-state safety diagnostic under the retained-count rule only.
+Jackknife 95% upper	S3c	AUC difference	S3c: two-sided t limits on the mean of 28 within-fold jackknife pseudovalues (27 df). The one-sided lower bound is a common-state safety diagnostic under the retained-count rule only.
+Label family	S3a,S3b,S3c,S3d,S3e,S4a,S4b	Category	Rare (primary_rare in oral donor tables) or common; eligibility is defined within each evaluation unit.
+Later targets	S5a	Target count	Comparative rank of scRIVE versus facility-only. Two target instances per paired atlas; these are not independent replicates.
+Losses	S5b	Atlas count	Paired simulated replicates with a positive, zero or negative scRIVE minus facility-only AUC contrast.
+Main six	S2a	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Max relative loss (%)	S5d	Percent	100 times (optimum minus scRIVE score) / optimum, per instance or summarized by budget.
+Mean delta	S3a	AUC difference	scRIVE minus comparator; equal-fold, individual fold, full-data or jackknife estimate according to the column.
+Mean delta (points)	S5b	0-100 scale	Stress-simulation normalized recall AUC in points; difference is scRIVE minus facility-only, not a relative percent.
+Mean donor delta	S3d,S3e	Donor count / AUC difference	Donor mean conditions on locally resolvable labels. Fold-wide mean uses all eligible labels in the fold. See each section for comparator.
+Mean fold-wide delta	S3e	Donor count / AUC difference	Donor mean conditions on locally resolvable labels. Fold-wide mean uses all eligible labels in the fold. See each section for comparator.
+Mean groups saved: first donor	S5c	Groups	Comparator rank minus scRIVE rank for first discovery or second distinct donor. Positive means fewer reviewed groups.
+Mean groups saved: second donor	S5c	Groups	Comparator rank minus scRIVE rank for first discovery or second distinct donor. Positive means fewer reviewed groups.
+Mean relative loss (%)	S5d	Percent	100 times (optimum minus scRIVE score) / optimum, per instance or summarized by budget.
+Nested queue	S5e	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Nonzero folds	S3a	Fold count	Total paired query folds, number with a positive contrast, or number entering the nonzero-fold sign test.
+Optimal objective	S5f	Objective units	Locked surrogate score of the greedy prefix versus maximum over all size-k subsets; not recall or molecular validation.
+Optimal within tolerance	S5f	Count / flag	Number of instances attaining the archived optimum within tolerance, or the instance-level match flag.
+Ordering rule	S2a	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Paired atlases	S5a,S5b,S5c	Atlas count	Independent simulated replicates per setting or replicates lacking a first qualifying target group.
+Paired delta	S3b	AUC difference	scRIVE minus comparator; equal-fold, individual fold, full-data or jackknife estimate according to the column.
+Paper DOI	S1c	Provenance	Published atlas or paper metadata, assay description, or slot holding source counts, from the deposited registry.
+Pass point margin in every fold	S2c	Rule / rank	Requires common AUC delta greater than -0.02 in each oral fold. Blank ranks indicate a queue outside the constrained set.
+Positive folds	S3a	Fold count	Total paired query folds, number with a positive contrast, or number entering the nonzero-fold sign test.
+Posterior signal	S5a	Design setting	Number of donors representing a target or programmed posterior evidence parameter; these are not measured outcomes.
+Proxy signal	S5b	Design setting	Number of donors representing a target or programmed posterior evidence parameter; these are not measured outcomes.
+Pseudovalues	S3c	Sensitivity	Donor deletion changes the retained action count or retains the original denominator. Pseudovalues count deleted-donor clusters.
+Query donors	S1a,S1b,S3b	Evaluation count	Selected query cells/nuclei, represented query donors, or evaluation units; excludes reference and calibration roles.
+Query unit	S1b,S3b,S4a	Identifier	Internal dataset ID, fold-specific evaluation identifier or named source atlas.
+Query units	S1a	Evaluation count	Selected query cells/nuclei, represented query donors, or evaluation units; excludes reference and calibration roles.
+Queue	S2a,S2c,S4a,S4b,S4c	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Rare AUC	S2c,S4c	0-1	Normalized area under recall versus group budget for the specified label family, not ROC AUC.
+Rare delta	S4c	AUC difference	Named method minus FacilityLocation; worst fold is the minimum of the four common-state fold differences.
+Rare rank among passing queues	S2c	Rule / rank	Requires common AUC delta greater than -0.02 in each oral fold. Blank ranks indicate a queue outside the constrained set.
+Raw count location	S1d	Provenance	Published atlas or paper metadata, assay description, or slot holding source counts, from the deposited registry.
+Registered cell types	S1d	Registry count	Number in the full source registry, not necessarily in the evaluation. Unregistered metadata are not zero.
+Registered donors	S1a	Registry count	Number in the full source registry, not necessarily in the evaluation. Unregistered metadata are not zero.
+Registered tissues	S1d	Registry count	Number in the full source registry, not necessarily in the evaluation. Unregistered metadata are not zero.
+Relative loss (%)	S5f	Percent	100 times (optimum minus scRIVE score) / optimum, per instance or summarized by budget.
+Role	S2a	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Role note	S1d	Design	Development, locked external evaluation, or retrospective description; roles are not interchangeable.
+Seed	S5f	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Simulation comparator	S5c	Design	Named algorithm, comparison role or scoring rule. Simulation objective aliases are local to the stated experiment.
+Source cells	S1a	Registry count	Number in the full source registry, not necessarily in the evaluation. Unregistered metadata are not zero.
+Source dataset title	S1d	Provenance	Published atlas or paper metadata, assay description, or slot holding source counts, from the deposited registry.
+Source paper	S1d	Provenance	Published atlas or paper metadata, assay description, or slot holding source counts, from the deposited registry.
+States covered	S4a	Count	All queue actions, actions in the budget, states eligible for that family, or eligible states with a qualifying action in the prefix.
+Subsets per instance	S5d	Enumeration design	Selected set size k, number or ID of instances, random seed, or count of all size-k subsets among 12 groups.
+Target donor recurrence	S5b	Design setting	Number of donors representing a target or programmed posterior evidence parameter; these are not measured outcomes.
+Target prevalence	S5a	Fraction, 0-1	Simulated rare-state prevalence or fraction of misleading decoy groups in the specified experiment.
+Term removed	S3e	Objective term	Named component omitted from full scRIVE; estimates in that section compare full minus ablated.
+Tied targets	S5a	Target count	Comparative rank of scRIVE versus facility-only. Two target instances per paired atlas; these are not independent replicates.
+Ties	S5b	Atlas count	Paired simulated replicates with a positive, zero or negative scRIVE minus facility-only AUC contrast.
+Total groups	S3b,S4a	Count	All queue actions, actions in the budget, states eligible for that family, or eligible states with a qualifying action in the prefix.
+Unrankable targets	S5a	Target count	Comparative rank of scRIVE versus facility-only. Two target instances per paired atlas; these are not independent replicates.
+Wins	S5b	Atlas count	Paired simulated replicates with a positive, zero or negative scRIVE minus facility-only AUC contrast.
+Within one point at all budgets	S5e	Instance count	Instances with worst relative objective loss at most one percentage point across k = 2, 4 and 6.
+Worst fold common delta vs facility	S2c	AUC difference	Named method minus FacilityLocation; worst fold is the minimum of the four common-state fold differences.
+scRIVE AUC	S3a,S3b	0-1	Normalized area under recall versus group budget for the specified label family, not ROC AUC.
+scRIVE AUC points	S5b	0-100 scale	Stress-simulation normalized recall AUC in points; difference is scRIVE minus facility-only, not a relative percent.
+scRIVE objective	S5f	Objective units	Locked surrogate score of the greedy prefix versus maximum over all size-k subsets; not recall or molecular validation.

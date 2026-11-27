@@ -1,0 +1,7 @@
+* text=auto eol=lf
+CITATION.cff -text
+provenance/*.json -text
+
+provenance/original_citation.cff -text
+reproducibility/tables/*.tsv -text
+reproducibility/datasets.tsv -text

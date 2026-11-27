@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use scRIVE, please cite the accompanying article and this software."
+title: "scRIVE: certified donor-aware review prioritization"
+type: software
+version: 1.1.0
+date-released: 2026-11-08
+license: BSD-3-Clause
+authors:
+  - family-names: Wang
+    given-names: Saidi
+    email: saidiwang@henu.edu.cn
+  - family-names: Li
+    given-names: Yongle
+  - family-names: Sun
+    given-names: Zhihui
+  - family-names: Wu
+    given-names: Chunrong
+    email: Chunrong.Wu@henu.edu.cn
+  - family-names: Jiao
+    given-names: Di
+    email: jiaodi528625@163.com
+preferred-citation:
+  type: article
+  title: "scRIVE: certified donor-aware prioritization of rare reference-aligned cell states in single-cell atlases"
+  authors:
+    - family-names: Wang
+      given-names: Saidi
+    - family-names: Li
+      given-names: Yongle
+    - family-names: Sun
+      given-names: Zhihui
+    - family-names: Wu
+      given-names: Chunrong
+    - family-names: Jiao
+      given-names: Di
+  year: 2026

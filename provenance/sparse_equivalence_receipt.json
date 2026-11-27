@@ -1,0 +1,26 @@
+{
+  "artifact_hashes": {
+    "memory_model.tsv.gz": "4008fa8fa51cd9e4e378948e73921eb840de977a543fd73ae5045c93c5923d05",
+    "random_equivalence.tsv.gz": "408838a15de407135140ba99af1c4ad124f6da248e9b0717ac90c265973745a1",
+    "real_unit_equivalence.tsv.gz": "b1c8c825dafc661e7390b8eb8568f2a2c9866d1ad144ec6c97fb5731e78b2b3f",
+    "runtime_replicates.tsv.gz": "3415a96b00e039ee3166306226390f2b80fc551f73c4ee172ef7383559e0cc5b",
+    "runtime_summary.tsv.gz": "da45a023eab18f0958b56079788447a3e01753431ba5bb266c3bee77eb309d7b"
+  },
+  "completed_utc": "2026-11-04T21:10:39.661639+00:00",
+  "decision": "GO_P48_SPARSE_EXACT_IMPLEMENTATION",
+  "implementation_change_only": true,
+  "maximum_random_marginal_difference": 1.1102230246251565e-16,
+  "maximum_real_marginal_difference": 5.551115123125783e-17,
+  "method_lock_file_count": 53,
+  "method_lock_sha256": "0fe43d89aefd32a2a61f8ff5e2b90fc9556b0fbffb1d6464996b726b7a09f929",
+  "method_parameters_changed": false,
+  "protocol_sha256": "36a362a05b56e6e49445534ed46b1a3adf0c7ffc59b3541b1df7725e0fece02d",
+  "public_method_name": "scRIVE",
+  "random_equivalence_instances": 100,
+  "random_equivalence_pass": true,
+  "real_unit_count": 11,
+  "real_unit_equivalence_pass": true,
+  "runtime_seconds": 39.78651730000274,
+  "schema_version": "1.0",
+  "sparse_implementation_sha256": "2b16b0eb43b32971e9823e7e7d0e5817767243e615598e9b4f5579bfbfbfa115"
+}
