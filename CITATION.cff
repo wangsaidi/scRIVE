@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: Please cite this software when using scRIVE.
+message: Cite v1.1.0 for the software. The preferred citation describes the associated unpublished manuscript.
 title: 'scRIVE: certified donor-aware review prioritization'
 type: software
 version: 1.1.0
@@ -9,7 +9,7 @@ authors:
 - family-names: Wang
   given-names: Saidi
   email: saidiwang@henu.edu.cn
-- family-names: Li
+- family-names: Cheng
   given-names: Yongle
 - family-names: Sun
   given-names: Zhihui
@@ -19,3 +19,19 @@ authors:
 - family-names: Jiao
   given-names: Di
   email: jiaodi528625@163.com
+preferred-citation:
+  type: unpublished
+  title: 'scRIVE: Donor-aware ranking of cell groups for budgeted review of single-cell atlases'
+  authors:
+  - family-names: Wang
+    given-names: Saidi
+  - family-names: Cheng
+    given-names: Yongle
+  - family-names: Sun
+    given-names: Zhihui
+  - family-names: Wu
+    given-names: Chunrong
+  - family-names: Yan
+    given-names: Jiayuan
+  - family-names: Jiao
+    given-names: Di

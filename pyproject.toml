@@ -12,7 +12,7 @@ license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [
   {name = "Saidi Wang", email = "saidiwang@henu.edu.cn"},
-  {name = "Yongle Li"},
+  {name = "Yongle Cheng"},
   {name = "Zhihui Sun"},
   {name = "Chunrong Wu", email = "Chunrong.Wu@henu.edu.cn"},
   {name = "Di Jiao", email = "jiaodi528625@163.com"},

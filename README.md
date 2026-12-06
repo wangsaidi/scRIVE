@@ -5,7 +5,12 @@ It takes group sizes, donor IDs and reference-class probabilities and returns on
 deterministic queue. A larger review budget takes a longer prefix of that same
 queue. scRIVE does not cluster cells, generate reference predictions or call novel cell types.
 
-[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduce the paper](reproducibility/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software](CITATION.cff)
+[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduce the current manuscript](reproducibility/article/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
+
+This source package pairs the frozen scRIVE 1.1.0 algorithm with the companion materials for
+*scRIVE: Donor-aware ranking of cell groups for budgeted review of single-cell atlases*
+by Saidi Wang, Yongle Cheng, Zhihui Sun, Chunrong Wu, Jiayuan Yan and Di Jiao.
+The article companion is not a new ranking method or a replacement for the v1.1.0 release assets.
 
 ## Install and run
 
@@ -55,8 +60,9 @@ For method constants and provenance see the [method lock](provenance/scrive_meth
 | --- | --- |
 | Work through the example and inspect the certificate | [Worked tutorial](docs/TUTORIAL.zh-CN.md) |
 | Locate the original atlas, DOI, version and file checksum | [Dataset registry](reproducibility/datasets.tsv) |
-| Inspect numerical results without Excel | [Supplementary table index](reproducibility/tables/CONTENTS.tsv) |
-| Replay four real queues, check S3, or redraw the figures | [Reproduction guide](reproducibility/README.md) |
+| Read the final supplementary tables | [Manuscript workbook](reproducibility/article/Supplementary_Tables_S1-S5.xlsx) |
+| Replay four real queues, check Table S3b, redraw the article plates or check Supplementary Data 1 | [Article reproduction guide](reproducibility/article/README.md) |
+| Inspect the original tabular exports and the seven frozen assets | [Release archive guide](reproducibility/README.md) |
 | Build a wheel from the sdist and test a clean installation | `python scripts/verify_release.py` |
 
 The software distribution is `scrive-review` version 1.1.0; the Python import is

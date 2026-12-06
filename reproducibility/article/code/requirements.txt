@@ -1,0 +1,10 @@
+matplotlib==3.10.9
+numpy==2.4.4
+pandas==2.3.3
+PyMuPDF==1.27.2.2
+pypdf==6.13.1
+lxml
+threadpoolctl
+scipy
+scikit-learn
+pillow

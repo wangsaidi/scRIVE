@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: python scripts/check_bundle.py
       - run: python scripts/verify_release.py

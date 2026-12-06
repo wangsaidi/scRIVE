@@ -1,2 +1,5 @@
-# Preserve the byte-level digest of the archived source-data rights record.
+# Keep checksum-identified evidence byte-for-byte intact on any checkout.
 version_rights_evidence.json -text
+article/code/* -text
+article/*.xlsx binary
+article/*.zip binary
