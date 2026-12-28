@@ -1,0 +1,76 @@
+{
+  "schema_version": "3.0",
+  "public_method_name": "scRIVE",
+  "method_role": "capacity_certified_ontology_aware_action_efficient_expert_review_queue",
+  "status": "method frozen by P36 and prospectively inherited before C04 H5AD download or outcome access",
+  "P36_method_lock_sha256": "4d4f39d65407124f3e1335b06309114a05d2bd00f7f62439592b9f848caa242c",
+  "reference_evidence": {
+    "metric": "cosine",
+    "k_neighbors": 15,
+    "kernel": "adaptive_exponential",
+    "local_bandwidth_neighbor": 15,
+    "class_frequency_power_in_equation": -0.25,
+    "class_balance_exponent_magnitude_in_implementation": 0.25,
+    "distance_floor": 1e-8,
+    "known_state_conformal_alpha": 0.05,
+    "probability_boundary_repair": "finite_nonnegative_one_ulp_only"
+  },
+  "group_construction": {
+    "within_donor": true,
+    "within_map_ontology_node": true,
+    "hard_cell_uncertainty_partition": false,
+    "minimum_group_size": 5,
+    "maximum_group_size": 80,
+    "master_seed": 20261104
+  },
+  "pair_candidates": {
+    "packet_sizes": [2],
+    "minimum_hellinger_affinity": 0.8,
+    "beam_width": 48,
+    "capacity_triggered_beam_expansion": true,
+    "complete_graph_beam": "largest semantic bucket size",
+    "require_distinct_donors": true,
+    "require_shared_lineage_anchor": true,
+    "require_shared_proposed_node": true
+  },
+  "exact_budget": {
+    "action_reduction_fraction": 0.15,
+    "requested_pair_count": "ceiling_fraction_of_all_groups",
+    "certified_pair_count": "minimum of requested pair count and exact maximum matching capacity",
+    "require_exact_certified_target": true,
+    "allow_excess_pairs": false
+  },
+  "lexicographic_objectives": [
+    "minimum_total_cell_weighted_ontology_lift",
+    "maximum_total_selected_group_quality",
+    "maximum_total_integer_pair_affinity"
+  ],
+  "integer_scales": {
+    "quality": 1000000,
+    "affinity": 1000000
+  },
+  "anytime_sequence": {
+    "node_canonicalization": "ascending group_id",
+    "base_order": "FacilityLocation sparse cosine k32 greedy order",
+    "quotient_block_key": [
+      "minimum base rank among block members",
+      "maximum base rank among block members",
+      "action_id"
+    ],
+    "required_certificate": "the first k quotient actions cover every group in the first k base actions for every feasible k"
+  },
+  "solver": {
+    "backend": "scipy.optimize.milp_HiGHS",
+    "time_limit_seconds_per_phase": 180.0,
+    "mip_relative_gap": 0.0,
+    "require_proven_optimality_each_phase": true,
+    "canonical_candidate_order": "region_id",
+    "reverse_input_replay_required": true
+  },
+  "coverage": {
+    "emit_every_input_group_once": true,
+    "unpaired_groups_become_singletons": true,
+    "firewall_ineligible_groups_become_singletons": true
+  }
+}
+

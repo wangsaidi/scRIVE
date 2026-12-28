@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen before C19 expression or label-value access",
+  "execution_units": [
+    "C19_F1",
+    "C19_F2",
+    "C19_F3",
+    "C19_F4"
+  ],
+  "proposed_method": {
+    "id": "scRIVE",
+    "implementation": "locked P42 build_scrive_order",
+    "action_space": "complete singleton ordering over semantic groups",
+    "reverse_input_replay_required": true,
+    "certificate_required": true
+  },
+  "deterministic_comparators": [
+    "FacilityLocation",
+    "DirectFine",
+    "EntropyQueue",
+    "CoreSetKCenter",
+    "GreedyLargest"
+  ],
+  "random_comparator": {
+    "id": "RandomSingleton",
+    "seed_first": 2026110501,
+    "seed_last": 2026110600,
+    "seed_count": 100
+  },
+  "numerical_environment": {
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "peak_memory_measurement": "psutil current-process resident set sampled every 50 milliseconds"
+  },
+  "required_outputs": [
+    "group membership",
+    "outcome-blind group evidence",
+    "cellwise unknown probability",
+    "query latent representation",
+    "all singleton action plans",
+    "scRIVE certificate and reverse replay",
+    "plan and file hashes",
+    "stage runtime and peak resident memory"
+  ],
+  "failure_policy": {
+    "stop_after_first_unit_failure": true,
+    "remaining_units_status": "NOT_RUN_AFTER_PRIOR_STRUCTURAL_STOP",
+    "query_outcomes_remain_sealed": true,
+    "automatic_parameter_change_permitted": false
+  },
+  "structural_go": {
+    "all_units_required": true,
+    "complete_singleton_coverage_required": true,
+    "no_duplicate_group_required": true,
+    "all_action_ranks_contiguous_required": true,
+    "reverse_input_hash_invariance_required": true,
+    "objective_monotonicity_certificate_required": true,
+    "diminishing_marginals_certificate_required": true,
+    "query_outcome_release_on_failure": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "registered_utc_date": "2026-11-05",
+  "protocol_status": "prospective before C19 H5AD, schema, expression, label-value, or outcome access",
+  "official_api_base": "https://api.cellxgene.cziscience.com/curation/v1",
+  "method_lock": {
+    "relative_path": "../p42_uniform_donor_robust_queue_v1/locks/scrive_method_lock_v1.json",
+    "sha256": "0fe43d89aefd32a2a61f8ff5e2b90fc9556b0fbffb1d6464996b726b7a09f929"
+  },
+  "source_policy": {
+    "latest_identity_must_match_pinned_version_at_preflight": true,
+    "require_one_h5ad_asset": true,
+    "require_http_status": 200,
+    "require_accept_ranges_bytes": true,
+    "open_h5ad_during_identity_preflight": false,
+    "download_during_identity_preflight": false
+  },
+  "datasets": {
+    "C19": {
+      "registered_role": "fresh_independent_confirmation_crossfit",
+      "outcome_status_at_registration": "all_expression_label_values_and_query_outcomes_unopened",
+      "selection_basis": "smallest H5AD among metadata-only fresh candidates with raw.X, at least 50000 cells, 16 donors, 20 canonical cell types, and size at most 3 GiB",
+      "collection_id": "065ad318-59fd-4f8c-b4b1-66caa7665409",
+      "collection_version_id": "858b9fb4-f22e-4b24-bd4c-b80fa95a2d5f",
+      "collection_title_ascii": "Human Oral and Craniofacial Cell Atlas",
+      "dataset_id": "a22a3aeb-5e68-4084-8a45-94b42015adf8",
+      "dataset_version_id": "072148e6-b563-44cf-a1b2-8162fa4b107c",
+      "dataset_title_ascii": "Mucosal Atlas",
+      "doi": "10.1016/j.cpblue.2026.100007",
+      "url": "https://datasets.cellxgene.cziscience.com/072148e6-b563-44cf-a1b2-8162fa4b107c.h5ad",
+      "expected_bytes": 542015789,
+      "expected_etag": "\"333c15dc41e0757ba1d59aaaef7dfd14-65\"",
+      "expected_last_modified": "Wed, 10 Jun 2026 13:46:02 GMT",
+      "expected_cells": 87000,
+      "registered_donors": 28,
+      "registered_tissues": 5,
+      "registered_canonical_cell_types": 22,
+      "assays": [
+        "10x 3' v2",
+        "10x 3' v3"
+      ],
+      "author_label_key_priority": [
+        "cell_type"
+      ],
+      "donor_key_priority": [
+        "donor_id"
+      ],
+      "canonical_label_key": "cell_type",
+      "canonical_ontology_key": "cell_type_ontology_term_id",
+      "raw_count_location": "raw.X",
+      "outer_folds": 4
+    }
+  },
+  "cohort": {
+    "cells_per_role": 8000,
+    "roles": [
+      "reference",
+      "calibration",
+      "query"
+    ],
+    "donor_block_count": 4,
+    "donor_block_assignment": "deterministic_lpt_whole_donor",
+    "crossfit_query_block": "outer fold index",
+    "crossfit_calibration_block": "outer fold index modulo 4 plus 1",
+    "crossfit_reference_blocks": "the two remaining blocks",
+    "donor_order_seed": "SCRIVE-P43-DONOR-20261105",
+    "cell_selection_seed": "SCRIVE-P43-CELL-20261105",
+    "feature_holdout_fraction": 0.1,
+    "feature_holdout_seed": "SCRIVE-P43-HOLDOUT-20261105",
+    "positive_library_required": true,
+    "role_reassignment_permitted": false
+  },
+  "rare_state_thresholds": {
+    "primary_minimum_prevalence": 0.0005,
+    "primary_maximum_prevalence": 0.02,
+    "primary_minimum_cells": 30,
+    "primary_minimum_donors": 3,
+    "primary_minimum_recurrent_donors": 2,
+    "primary_minimum_cells_per_recurrent_donor": 5,
+    "secondary_minimum_prevalence": 0.0002,
+    "secondary_maximum_prevalence": 0.02,
+    "secondary_minimum_cells": 20,
+    "resolved_action_minimum_cells": 5,
+    "resolved_action_minimum_fraction": 0.5
+  },
+  "evaluation": {
+    "action_budget_fractions_of_directfine": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "primary_comparator": "FacilityLocation",
+    "secondary_comparators": [
+      "DirectFine",
+      "EntropyQueue",
+      "CoreSetKCenter",
+      "GreedyLargest",
+      "RandomSingleton_mean100"
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261105,
+    "rare_superiority_lower_bound": 0.0,
+    "common_noninferiority_margin": -0.02,
+    "multiplicity_correction": "Holm"
+  },
+  "firewall": {
+    "independent_dataset": "C19",
+    "release_requires_structural_go": true,
+    "query_labels_available_to_selector": false,
+    "heldout_expression_available_to_selector": false,
+    "condition_variables_available_to_selector": false,
+    "source_embeddings_available_to_selector": false,
+    "all_four_label_free_folds_complete_before_any_outcome_release": true,
+    "independent_firewall_audit_required": true,
+    "replacement_dataset_after_access_permitted": false,
+    "prior_dataset_reuse_permitted": false
+  }
+}

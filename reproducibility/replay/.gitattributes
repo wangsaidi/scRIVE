@@ -1,0 +1,4 @@
+# Historical locks refer to exact file bytes, including line endings.
+* -text
+** -text
+

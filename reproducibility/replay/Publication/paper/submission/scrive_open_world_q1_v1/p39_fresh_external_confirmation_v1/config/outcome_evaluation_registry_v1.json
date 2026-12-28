@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen before C04 H5AD download, expression, label-value, or sealed-value release",
+  "release_order": ["C04_F1", "C04_F2", "C04_F3", "C04_F4"],
+  "independent_confirmatory_dataset": "C04",
+  "primary_estimand": "equal-weight mean across four donor-held-out folds",
+  "primary_label_source": "author_label",
+  "canonical_label_sensitivity_source": "canonical_label",
+  "canonical_label_sensitivity_interpretation": "report as an independent sensitivity analysis only when the materialized canonical labels differ from the resolved primary author-label field; otherwise mark it as a duplicate-source diagnostic",
+  "technical_label_policy": {
+    "normalization": "strip surrounding whitespace and casefold",
+    "excluded_exact_values": [
+      "",
+      "unknown",
+      "unassigned",
+      "doublet",
+      "multiplet",
+      "low quality",
+      "low_quality",
+      "nan",
+      "none",
+      "__scrive_missing__"
+    ],
+    "post_release_dataset_specific_exclusions_permitted": false
+  },
+  "rare_state_population": "all positive-library cells from each frozen query donor block before evaluation-cell subsampling",
+  "rare_state_thresholds": {
+    "primary_minimum_prevalence": 0.0005,
+    "primary_maximum_prevalence": 0.02,
+    "primary_minimum_cells": 30,
+    "primary_minimum_donors": 3,
+    "primary_minimum_recurrent_donors": 2,
+    "primary_minimum_cells_per_recurrent_donor": 5,
+    "secondary_minimum_prevalence": 0.0002,
+    "secondary_maximum_prevalence": 0.02,
+    "secondary_minimum_cells": 20
+  },
+  "action_resolution": {
+    "minimum_label_cells": 5,
+    "minimum_label_fraction": 0.5
+  },
+  "action_budgets": [0.05, 0.10, 0.20, 0.30, 0.40, 0.60, 0.80],
+  "confirmatory_statistics": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261135,
+    "per_fold_seed_derivation": "NumPy SeedSequence([bootstrap_seed, zero-based release-order index, stream]); stream 0 is utility and stream 1 is safety",
+    "within_fold_draw": "sample the sorted query-donor vector with replacement at its original donor count",
+    "cross_donor_pair_bootstrap_weight": "pair cell count multiplied by the minimum bootstrap multiplicity of its two donor clusters",
+    "crossfold_aggregation": "arithmetic mean of paired fold-level bootstrap replicates",
+    "confidence_interval": "percentile two-sided 95 percent",
+    "noninferiority_lower_bound": "2.5th percentile of paired scRIVE minus FacilityLocation bootstrap differences",
+    "safety_interval": "one-sided donor-cluster bootstrap 95 percent upper limit evaluated separately in every fold"
+  },
+  "primary_comparator": "FacilityLocation",
+  "secondary_comparators": [
+    "DirectFine",
+    "EntropyQueue",
+    "CoreSetKCenter",
+    "GreedyLargest",
+    "GreedyAffinity",
+    "GreedyPriority",
+    "ExactAffinity",
+    "ExactMinLift",
+    "RandomPair_mean100"
+  ],
+  "decision_rules": {
+    "all_four_folds_require_nonempty_primary_rare_set": true,
+    "minimum_action_reduction_fraction_each_fold": 0.05,
+    "minimum_mean_action_reduction_fraction": 0.10,
+    "rare_auc_noninferiority_margin_vs_facility": 0.01,
+    "rare_auc_lower_95_difference_must_exceed": -0.01,
+    "common_auc_noninferiority_margin_vs_facility": 0.02,
+    "common_auc_lower_95_difference_must_exceed": -0.02,
+    "safety_upper_95_maximum_each_fold": 0.10,
+    "all_solver_phases_proven_optimal": true,
+    "all_reverse_replays_identical": true,
+    "all_prefix_coverage_certificates_pass": true,
+    "publication_go": "all utility, efficiency, safety, determinism, optimality, and certificate rules pass",
+    "superiority_is_not_required": true
+  },
+  "label_to_ontology_mapping": {
+    "rule": "modal canonical Cell Ontology term among full query-population cells sharing an author label",
+    "tie_break": "lexicographically smallest canonical Cell Ontology ID",
+    "missing_or_unresolved_action": "indeterminate safety pair"
+  },
+  "failure_policy": {
+    "empty_primary_rare_set_in_any_fold": "confirmatory endpoint fails and is retained",
+    "method_or_comparator_abstention": "retain in denominator tables without imputation",
+    "endpoint_rescue_or_threshold_change_permitted": false,
+    "post_result_parameter_retuning_permitted": false,
+    "C11_reuse_as_confirmation_permitted": false,
+    "C12_outcome_release_permitted": false,
+    "C13_outcome_release_permitted": false,
+    "C14_reuse_as_confirmation_permitted": false
+  }
+}

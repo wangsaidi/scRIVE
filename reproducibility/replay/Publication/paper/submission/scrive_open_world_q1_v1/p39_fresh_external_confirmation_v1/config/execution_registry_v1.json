@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen before C04 H5AD download, expression, label-value, or outcome access",
+  "scientific_role": "prospective four-fold donor-held-out independent confirmation after P36 method lock",
+  "cohort_materialization": {
+    "cells_per_role": 8000,
+    "positive_library_required": true,
+    "allocation": "equal-weight capacity-capped apportionment with stable-hash remainder ties",
+    "cell_selection": "ascending SHA256 of dataset, fold, role, donor, seed, and cell ID",
+    "role_order": ["reference", "calibration", "query"],
+    "donor_overlap_within_execution_unit_permitted": false,
+    "cell_overlap_within_execution_unit_permitted": false
+  },
+  "representation": {
+    "input_features": "selector partition only",
+    "normalization": "library_size_10000_then_log1p",
+    "feature_ranking": "population_variance_descending_then_feature_id",
+    "feature_count": 2000,
+    "latent_method": "TruncatedSVD",
+    "latent_components": 50,
+    "algorithm": "randomized",
+    "n_iter": 5,
+    "n_oversamples": 10,
+    "tolerance": 0.0,
+    "random_state": 20260821,
+    "fit_scope": "reference_calibration_query_joint_label_free_transductive",
+    "two_dimensional_coordinates_as_input": false
+  },
+  "reference_semantics": {
+    "reference_class_identifier": "canonical Cell Ontology term ID",
+    "class_to_node_mapping": "identity",
+    "reference_labels_available": true,
+    "calibration_labels_available": false,
+    "query_labels_available": false
+  },
+  "semantic_grouping": {
+    "stratum": "donor_id by cellwise MAP Cell Ontology node",
+    "target_group_size": 32,
+    "minimum_group_size": 5,
+    "maximum_group_size": 80,
+    "centroid_refinement_rounds": 2,
+    "master_seed": 20261104,
+    "hard_cell_uncertainty_partition": false,
+    "subminimum_policy": "retain one explicit forced-singleton group within donor and MAP node"
+  },
+  "group_evidence": {
+    "credible_anchor_mass": 0.8,
+    "cross_donor_recurrence_knn": 6,
+    "unknown_weights": {
+      "conformal_nonconformity": 0.35,
+      "reference_support_deficit": 0.45,
+      "cross_donor_recurrence": 0.2
+    },
+    "novelty_anchor_backoff_threshold": 0.5,
+    "novelty_anchor_backoff_levels": 1,
+    "epsilon": 1e-8
+  },
+  "region_eligibility": {
+    "minimum_group_size": 20,
+    "minimum_credible_anchor_mass": 0.8,
+    "maximum_unknown_probability": 0.5,
+    "require_aggregate_group_map_equals_cell_stratum": true,
+    "failure_action": "forced singleton"
+  },
+  "lineage_anchor_transform": {
+    "candidate_proposed_node": "credible ontology anchor",
+    "ontology_lift": "shortest is_a parent distance from aggregate group MAP node to credible anchor",
+    "invalid_or_nonancestor_anchor_action": "forced singleton",
+    "matching_cost": "group_size multiplied by ontology_lift"
+  },
+  "quality_and_priority": {
+    "dispersion_scale": "median positive group dispersion within execution unit",
+    "quality": "exp(-group_dispersion/dispersion_scale)",
+    "priority": "anchor_mass*(1-unknown_probability)*recurrence*quality/sqrt(group_size)"
+  },
+  "feature_firewall": {
+    "holdout_rule": "first 64 SHA256 bits below floor(2^64/10)",
+    "heldout_fraction": 0.1,
+    "heldout_expression_available_to_selector": false,
+    "condition_variables_available_to_selector": false,
+    "source_embeddings_available_to_selector": false
+  },
+  "historical_parameter_provenance": {
+    "label_blind_representation_sha256": "cc2b2b7ec8351bf8f2028fe7ae9c680bd729446ab061297ac026c4ee21fd9adb",
+    "region_method_config_sha256": "bf1650331104271a7f5acbe190bd449fcb940e05091eeebb45702bf11ee5c5c7",
+    "capacity_method_config_sha256": "00b8772819d335facdaf46699a886a95a94bdbad2750d9caf34b49e8ce7f2e97",
+    "semantic_stratified_implementation_sha256": "7237bc6222727792b68bf7a07f0c1601ac5a4a17ccd72c18090a265f0fd8ad29",
+    "ontology_release": "v2026-06-08",
+    "ontology_obographs_sha256": "85d3febd49c248fd78ed88c7b6f6233b31705ba875133dba547b8ca103210e30"
+  }
+}

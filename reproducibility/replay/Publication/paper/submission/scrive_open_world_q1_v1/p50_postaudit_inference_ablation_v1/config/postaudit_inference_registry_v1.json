@@ -1,0 +1,47 @@
+{
+  "analysis_label": "post-audit conditional donor inference",
+  "analysis_status": "post_hoc_after_outcome_release",
+  "budget_fractions": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "common_state_noninferiority_margin": -0.02,
+  "confidence_level": 0.95,
+  "endpoints": [
+    "macro_primary_rare_recall_auc",
+    "macro_common_recall_auc"
+  ],
+  "execution_units": [
+    "C19_F1",
+    "C19_F2",
+    "C19_F3",
+    "C19_F4"
+  ],
+  "frozen_label_policy": "Use each P43 fold's full-population primary-rare and common label sets in every leave-one-query-donor replicate.",
+  "inference_scope": "Conditional on the frozen upstream representation, semantic groups, label eligibility, and complete singleton queues.",
+  "methods": [
+    "scRIVE",
+    "FacilityLocation",
+    "DirectFine",
+    "EntropyQueue",
+    "CoreSetKCenter",
+    "GreedyLargest",
+    "RandomSingleton_mean100"
+  ],
+  "primary_comparator": "FacilityLocation",
+  "query_donor_count_per_fold": 7,
+  "random_singleton_seed_count": 100,
+  "resolution_rule": {
+    "minimum_label_cells": 5,
+    "minimum_label_fraction": 0.5
+  },
+  "sign_flip": {
+    "replicates": 500000,
+    "seed": 2026110801
+  }
+}

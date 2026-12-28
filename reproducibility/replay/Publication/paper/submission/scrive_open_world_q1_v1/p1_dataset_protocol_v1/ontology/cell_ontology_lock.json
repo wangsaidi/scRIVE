@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "archived_utc": "2026-11-04T06:28:35.788970+00:00",
+  "ontology": "Cell Ontology",
+  "repository": "obophenotype/cell-ontology",
+  "release_tag": "v2026-06-08",
+  "release_name": "2026-06-08 Release",
+  "release_published_at": "2026-06-08T14:53:12Z",
+  "release_html_url": "https://github.com/obophenotype/cell-ontology/releases/tag/v2026-06-08",
+  "release_api_url": "https://api.github.com/repos/obophenotype/cell-ontology/releases/tags/v2026-06-08",
+  "release_commitish": "master",
+  "archived_assets": [
+    {
+      "asset_name": "cl.obo",
+      "asset_id": 441821367,
+      "asset_download_url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl.obo",
+      "download_source_url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl.obo",
+      "download_attempts": [
+        {
+          "url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl.obo",
+          "status": "success"
+        }
+      ],
+      "asset_size_bytes": 17353259,
+      "asset_published_digest": "sha256:7e19b4aef8e7fe7720b0c4474c6a5b8713c904ea9ab7b7d5d96f2cb28b8fc51f",
+      "asset_computed_sha256": "7e19b4aef8e7fe7720b0c4474c6a5b8713c904ea9ab7b7d5d96f2cb28b8fc51f",
+      "published_digest_matches": true,
+      "local_path": "Publication/paper/submission/scrive_open_world_q1_v1/p1_dataset_protocol_v1/ontology/cell_ontology_v2026-06-08.obo"
+    },
+    {
+      "asset_name": "cl-basic.json",
+      "asset_id": 441821391,
+      "asset_download_url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-basic.json",
+      "download_source_url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-basic.json",
+      "download_attempts": [
+        {
+          "url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-basic.json",
+          "status": "success"
+        }
+      ],
+      "asset_size_bytes": 6021298,
+      "asset_published_digest": "sha256:85d3febd49c248fd78ed88c7b6f6233b31705ba875133dba547b8ca103210e30",
+      "asset_computed_sha256": "85d3febd49c248fd78ed88c7b6f6233b31705ba875133dba547b8ca103210e30",
+      "published_digest_matches": true,
+      "local_path": "Publication/paper/submission/scrive_open_world_q1_v1/p1_dataset_protocol_v1/ontology/cell_ontology_basic_v2026-06-08.json"
+    }
+  ],
+  "primary_release_asset": "cl.obo",
+  "hierarchy_graph_asset": "cl-basic.json",
+  "release_metadata_path": "Publication/paper/submission/scrive_open_world_q1_v1/p1_dataset_protocol_v1/ontology/github_release_v2026-06-08.json",
+  "release_metadata_sha256": "11d6a3eedfbe4643402b2349095b3cb8c0071b62cd3c2e23b2d679e33d3a900b"
+}

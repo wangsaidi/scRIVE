@@ -1,0 +1,10 @@
+numpy==2.4.4
+pandas==2.3.3
+psutil==7.1.3
+scikit-learn==1.8.0
+scipy==1.17.1
+requests
+xarray
+typing_extensions>4.4
+threadpoolctl
+h5py

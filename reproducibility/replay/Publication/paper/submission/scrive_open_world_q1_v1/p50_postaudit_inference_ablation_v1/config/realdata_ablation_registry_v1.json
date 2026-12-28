@@ -1,0 +1,33 @@
+{
+  "analysis_status": "post_hoc_frozen_input_real_data_ablation",
+  "class_round_robin_within_stratum_order": "descending maximum posterior, descending group size, group ID",
+  "donor_inference_metric": "donor-specific budget AUC among outcome-resolvable labels",
+  "execution_units": [
+    "C19_F1",
+    "C19_F2",
+    "C19_F3",
+    "C19_F4"
+  ],
+  "full_objective_weights": {
+    "donor_class": 0.2,
+    "facility": 0.5,
+    "global_class": 0.3
+  },
+  "neighbor_count": 32,
+  "outcomes_used_for_queue_construction": false,
+  "rarity_exponent": 0.0,
+  "round_robin_class_order": "ascending query class mass, class index",
+  "sign_flip_replicates": 500000,
+  "sign_flip_seed": 2026110801,
+  "variants": {
+    "DonorClassRoundRobin": "one group per donor-by-predicted-class stratum per cycle",
+    "DonorOnly": [0.0, 0.0, 1.0],
+    "FacilityGlobal": [0.625, 0.375, 0.0],
+    "FacilityDonor": [0.7142857142857143, 0.0, 0.2857142857142857],
+    "FacilityOnly": [1.0, 0.0, 0.0],
+    "Full_scRIVE": [0.5, 0.3, 0.2],
+    "GlobalDonor": [0.0, 0.6, 0.4],
+    "GlobalOnly": [0.0, 1.0, 0.0],
+    "PredictedClassRoundRobin": "one group per predicted-class stratum per cycle"
+  }
+}

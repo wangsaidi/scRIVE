@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.0",
+  "public_method_name": "scRIVE",
+  "policy_name": "deterministic_lpt_whole_donor",
+  "status": "prospectively frozen before C04 H5AD download or open",
+  "scope": "donor-to-block assignment for crossfit execution feasibility",
+  "block_count": 4,
+  "algorithm": {
+    "donor_order": [
+      "descending observed cell count",
+      "ascending SHA-256 of donor-order seed, candidate id, and donor id",
+      "ascending donor id"
+    ],
+    "assignment": "place each whole donor into the block with the smallest current cell total",
+    "assignment_tie_break": "ascending one-based block id",
+    "donor_splitting_permitted": false
+  },
+  "unchanged_contract": {
+    "candidate_id": "C04",
+    "outer_folds": 4,
+    "cells_per_role": 8000,
+    "query_blocks_per_fold": 1,
+    "calibration_blocks_per_fold": 1,
+    "reference_blocks_per_fold": 2,
+    "feature_partition_rule_changed": false,
+    "method_or_hyperparameter_changed": false,
+    "comparator_or_metric_changed": false,
+    "outcome_release_rule_changed": false
+  }
+}

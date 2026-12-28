@@ -1,0 +1,22 @@
+DirectFine | Definition used for the oral comparison
+
+DirectFine prioritizes each group by A (1-U) R exp(-dispersion/m) / sqrt(n),
+where A is credible-anchor mass, n is group size and m is the median positive
+group dispersion (one if there is none). U is computed at the group centroid,
+not by averaging cell-level unknown scores. The scRIVE and FacilityLocation
+gains do not use U or the DirectFine priority.
+
+U = clip(0.35 Q + 0.45 H + 0.20 H R, 0, 1)
+H = clip(2 a / (a + b + 1e-8) - 1, 0, 1)
+Q = 1 - (1 + number of calibration scores >= centroid score)/(N_cal + 1).
+The score used for calibration is the cosine distance to the fifteenth
+reference neighbor. a is Euclidean distance to the nearest reference vector
+chosen by cosine distance. These two distance quantities are not the same.
+
+For each centroid, search its min(G,37) closest centroids by Euclidean
+distance, skipping the first position, and take up to six from other donors.
+b is their median distance; if none are present, use the median distance in
+the remaining search window and set R to zero. Replace invalid/nonpositive b
+by the median of all finite positive b values, or one if there is no such
+value. Call that positive scale m_b. R is min(1, distinct retained donors/3)
+times exp(-b/max(m_b,1e-8)). With a single group, b=1 and R=0.

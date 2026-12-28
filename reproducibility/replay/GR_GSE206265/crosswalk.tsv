@@ -1,0 +1,33 @@
+cell.type	node	scope
+CD8_CM	CL:0000907	source
+CD8_EM	CL:0000913	source
+Mono_Classical	CL:0000860	source
+Mono_NonClassical	CL:0000875	source
+B_Naive	CL:0000788	source
+CD4_Naive	CL:0000895	source
+CD8_TEMRA	CL:0001062	source
+CD4_EM	CL:0000905	source
+CD4_CM	CL:0000904	source
+NK_CD56hiCD16lo	CL:0000623	parent
+cDC	CL:0000990	source
+CD4_Treg	CL:0000815	parent
+CD8_Naive	CL:0000900	source
+Mac_or_Mono		exclude
+CD4_platelet_bind		exclude
+Platelet	CL:0000233	source
+NK_CD16hi	CL:0000623	parent
+B_Naive_Intermediate	CL:0000236	parent
+Mono_Intermediate	CL:0002393	source
+MAIT	CL:0000940	source
+Mono_T_dblt		exclude
+gdT_Vd2	CL:0000798	parent
+Neut	CL:0000775	source
+B_Mem	CL:0000787	source
+CD8_TRM	CL:0000625	parent
+pDC	CL:0000784	source
+Plasmablast	CL:0000980	source
+CD4_Tfh	CL:0002038	source
+HSPC		unmapped
+CD8_proliferating	CL:0000625	parent
+NK_proliferating	CL:0000623	parent
+ILC	CL:0001065	source

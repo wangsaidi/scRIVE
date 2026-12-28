@@ -1,0 +1,46 @@
+{
+  "schema_version": "3.0",
+  "public_method_name": "scRIVE",
+  "status": "inherited from development and frozen before C04 H5AD download or expression access",
+  "trigger": {
+    "development_evidence": "P34 showed that a relative 0.99 coverage threshold rejects a valid tissue-specific reference set",
+    "confirmatory_change_permitted": false,
+    "C04_values_used_to_set_policy": false
+  },
+  "reference_label_policy": {
+    "all_selected_reference_cells_remain_in_joint_label_blind_representation": true,
+    "only_current_frozen_ontology_nodes_enter_reference_evidence_fit": true,
+    "unresolved_reference_labels_are_omitted_from_supervised_evidence_only": true,
+    "unresolved_labels_are_not_mapped_to_the_ontology_root": true,
+    "unresolved_labels_are_not_replaced_by_query_or_author_labels": true,
+    "query_and_calibration_labels_remain_unavailable": true
+  },
+  "absolute_applicability_gate": {
+    "minimum_resolvable_reference_cells": 5000,
+    "minimum_resolvable_reference_classes": 10,
+    "minimum_resolvable_reference_donors": 3,
+    "relative_coverage_is_reported_but_not_a_gate": true,
+      "reason": "the prospectively fixed 5000-cell floor is feasible within the 8000-cell reference role, exceeds 333 times the frozen k=15 neighborhood size, and is paired with independent class and donor floors; absolute support controls evidence estimability without using C04 label values"
+  },
+  "development_observed_reference_only_preflight_range": {
+    "resolvable_reference_cells": [16022, 17280],
+    "resolvable_reference_classes": [26, 45],
+    "resolvable_reference_donors": [6, 33],
+    "resolvable_reference_fraction": [0.9271990740740741, 1.0]
+  },
+  "unchanged_components": [
+    "dataset identities and donor schedules",
+    "cell hash selection and role sizes",
+    "feature firewall",
+    "joint representation",
+    "local graph evidence parameters",
+    "semantic grouping",
+    "eligibility thresholds",
+    "pair candidate graph",
+    "exact-K objective",
+    "comparators",
+    "metrics and decision rules"
+  ],
+  "output_namespace": "v3",
+  "negative_evidence_retained": true
+}

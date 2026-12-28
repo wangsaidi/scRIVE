@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen before C04 H5AD download, expression, label-value, or outcome access",
+  "execution_units": [
+    "C04_F1",
+    "C04_F2",
+    "C04_F3",
+    "C04_F4"
+  ],
+  "cellwise_semantics": {
+    "posterior_source": "frozen local reference evidence",
+    "map_rule": "maximum posterior then lexicographically smallest Cell Ontology ID",
+    "query_labels_available": false
+  },
+  "anytime_sequence": {
+    "graph_node_order": "ascending group_id",
+    "base_queue": "FacilityLocation",
+    "partition": "exact safe K-star matching with K-star=min(ceiling(0.15 times all groups), certified graph capacity)",
+    "quotient_order": "ascending earliest base rank, latest base rank, action_id",
+    "prefix_coverage_certificate_required": true
+  },
+  "numerical_environment": {
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "peak_memory_measurement": "psutil current-process resident set sampled every 50 milliseconds"
+  },
+  "plan_families": {
+    "proposed_method": ["scRIVE"],
+    "deterministic_comparators": [
+      "DirectFine",
+      "GreedyLargest",
+      "GreedyAffinity",
+      "GreedyPriority",
+      "ExactAffinity",
+      "ExactMinLift",
+      "EntropyQueue",
+      "CoreSetKCenter",
+      "FacilityLocation"
+    ],
+    "random_comparator": {
+      "id": "RandomPair",
+      "seeds": {
+        "first": 2026091501,
+        "last": 2026091600,
+        "count": 100
+      }
+    },
+    "ablations": [
+      "scRIVE_no_ontology_lift",
+      "scRIVE_no_donor_uniqueness",
+      "scRIVE_no_conformal_component",
+      "scRIVE_no_quality_objective",
+      "scRIVE_no_affinity_objective",
+      "scRIVE_no_exact_optimization"
+    ]
+  },
+  "ablation_semantics": {
+    "scRIVE_no_ontology_lift": "set every eligible group ontology-lift contribution to zero while retaining exact K, quality, and affinity objectives",
+    "scRIVE_no_donor_uniqueness": "permit same-donor pair candidates while retaining all other eligibility, semantic, affinity, and exact-K constraints",
+    "scRIVE_no_conformal_component": "set the conformal nonconformity weight to zero and renormalize the two remaining unknown-state components to sum to one",
+    "scRIVE_no_quality_objective": "set every eligible group quality objective coefficient to zero while retaining lift and affinity objectives",
+    "scRIVE_no_affinity_objective": "set every candidate affinity objective coefficient to zero while retaining lift and quality objectives",
+    "scRIVE_no_exact_optimization": "greedily accept disjoint candidates ordered by ascending cell-weighted lift, descending group quality, descending affinity, then region ID"
+  },
+  "no_conformal_unknown_weights": {
+    "conformal_nonconformity": 0.0,
+    "reference_support_deficit": 0.6923076923076923,
+    "cross_donor_recurrence": 0.3076923076923077
+  },
+  "exact_min_lift_execution_clarification": {
+    "authoritative_code": "src/scrive/comparators.py",
+    "objective_order": [
+      "minimum_total_cell_weighted_ontology_lift",
+      "constant_zero_quality_tie",
+      "maximum_total_integer_pair_affinity"
+    ],
+    "reason": "corrects a prose-only ordering-rule mismatch in comparator_registry_v1.tsv before outcome release"
+  },
+  "required_outputs": [
+    "group membership",
+    "outcome-blind group evidence",
+    "cellwise unknown probability",
+    "query latent representation",
+    "all action plans",
+    "candidate and selected-plan hashes",
+    "stage runtime and peak resident memory",
+    "canonical-versus-reversed-input replay"
+  ],
+  "failure_policy": {
+    "stop_after_first_unit_failure": true,
+    "remaining_units_status": "NOT_RUN_AFTER_PRIOR_STRUCTURAL_STOP",
+    "query_outcomes_remain_sealed": true,
+    "automatic_parameter_change_permitted": false
+  },
+  "structural_go": {
+    "all_units_required": true,
+    "exact_certified_k_star_required_for_scrive": true,
+    "capacity_limited_status_is_valid": true,
+    "complete_coverage_required": true,
+    "no_duplicate_group_required": true,
+    "forced_groups_singleton_required": true,
+    "proven_optimality_required": true,
+    "zero_mip_gap_required": true,
+    "reverse_input_hash_invariance_required": true,
+    "prefix_coverage_certificate_required": true,
+    "comparator_shortfalls_retained": true,
+    "query_outcome_release_on_failure": false
+  }
+}

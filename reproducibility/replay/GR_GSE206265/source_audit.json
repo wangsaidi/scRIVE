@@ -1,0 +1,61 @@
+{
+  "provenance": {
+    "geo_series.txt": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206265&targ=self&form=text&view=full",
+      "sha256": "554f4d0b7b68467ad7ba2ec19db4a7b4a5806805ea355c61be1b9628a379253b"
+    },
+    "upstream_labels.Rmd": {
+      "url": "https://raw.githubusercontent.com/niaid/covid-flu/710c5b480715cbb0c75a613b3c901603eab42fb4/R/cite-seq/1.General_umap.Rmd",
+      "sha256": "90364ffc8b488f2df6eacfb31344570386210909512755c3bb8f682f7ffb663c"
+    }
+  },
+  "accessed_utc": "2026-12-22T11:42:12.599054+00:00",
+  "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE206nnn/GSE206265/suppl/GSE206265_covid_flu.CITEseq.Seurat.obj.RDS.gz",
+  "source_bytes": 29339618579,
+  "last_modified": "Fri, 13 Jan 2023 21:15:26 GMT",
+  "doi": "10.1038/s41586-022-05670-5",
+  "access": "Public GEO secondary analysis only. No permission to redistribute assumed.",
+  "comparison": {
+    "C07": {
+      "url": "https://api.cellxgene.cziscience.com/curation/v1/collections/8f126edf-5405-4731-8374-b5ce11f53e82",
+      "title": "A blood atlas of COVID-19 defines hallmarks of disease severity and specificity",
+      "doi": "10.1016/j.cell.2022.01.012"
+    },
+    "C08": {
+      "url": "https://api.cellxgene.cziscience.com/curation/v1/collections/ddfad306-714d-4cc0-9985-d9072820c530",
+      "title": "Single-cell multi-omics analysis of the immune response in COVID-19",
+      "doi": "10.1038/s41591-021-01329-2"
+    },
+    "C15": {
+      "url": "https://api.cellxgene.cziscience.com/curation/v1/collections/b0cf0afa-ec40-4d65-b570-ed4ceacc6813",
+      "title": "Integrated analysis of multimodal single-cell data",
+      "doi": "10.1016/j.cell.2021.04.048"
+    }
+  },
+  "history_query": "GSE206265|GSE222128|PRJNA849922|SRP382032|s41586-022-05670-5|sex dimorphic imprints|covid_flu[.]CITE|36599369\\b|PMC10481789",
+  "roots": [
+    "scRIVE_release",
+    "Publication",
+    "recovery_tools"
+  ],
+  "command": [
+    "rg",
+    "--hidden",
+    "-i",
+    "-l",
+    "--max-filesize",
+    "32M",
+    "-g",
+    "*.{json,jsonl,yaml,yml,csv,tsv,txt,md,log,R,py,xml,html}",
+    "-g",
+    "!**/.git/**",
+    "GSE206265|GSE222128|PRJNA849922|SRP382032|s41586-022-05670-5|sex dimorphic imprints|covid_flu[.]CITE|36599369\\b|PMC10481789",
+    "scRIVE_release",
+    "Publication",
+    "recovery_tools"
+  ],
+  "content_matches": [],
+  "filename_matches": [],
+  "limits": "Local paths and searchable text only (up to 32 MiB). Not an audit of deleted files, binary archives or donor identity.",
+  "study_separation": "No prior explicit record found; not proof of participant independence"
+}

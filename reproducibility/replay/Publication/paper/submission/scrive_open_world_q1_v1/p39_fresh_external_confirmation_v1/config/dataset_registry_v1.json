@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "public_method_name": "scRIVE",
+  "registered_utc_date": "2026-11-05",
+  "protocol_status": "prospective before C04 H5AD download, expression access, label-value access, or outcome access",
+  "official_api_base": "https://api.cellxgene.cziscience.com/curation/v1",
+  "source_policy": {
+    "latest_identity_must_match_pinned_version_at_preflight": true,
+    "require_one_h5ad_asset": true,
+    "require_http_status": 200,
+    "require_accept_ranges_bytes": true,
+    "open_h5ad_during_identity_preflight": false,
+    "download_during_identity_preflight": false
+  },
+  "datasets": {
+    "C04": {
+      "registered_role": "fresh_independent_confirmation_crossfit",
+      "outcome_status_at_registration": "all_label_values_and_query_outcomes_unopened",
+      "selection_basis": "P1 DEV_B rank-2 untouched backup selected by a metadata-only rule after retaining the C12 applicability STOP: previously unopened, at least 10 canonical ontology cell types, at least 16 donors, and the smallest eligible H5AD among the screened P1 backups",
+      "collection_id": "38833785-fac5-48fd-944a-0f62a4c23ed1",
+      "collection_version_id": "c56bbdc0-14cd-4a26-9b3b-a6143bca0bd4",
+      "dataset_id": "2adb1f8a-a6b1-4909-8ee8-484814e2d4bf",
+      "dataset_version_id": "f56c02aa-01c0-4fe0-b0ef-7a92bdba5a29",
+      "dataset_title_ascii": "Construction of a human cell landscape at single-cell level",
+      "doi": "10.1038/s41586-020-2157-4",
+      "url": "https://datasets.cellxgene.cziscience.com/f56c02aa-01c0-4fe0-b0ef-7a92bdba5a29.h5ad",
+      "expected_bytes": 1401701630,
+      "expected_etag": "\"099b72b229f86c4543711dfa9932d272-168\"",
+      "expected_cells": 599926,
+      "registered_donors": 57,
+      "registered_tissues": 49,
+      "registered_canonical_cell_types": 44,
+      "author_label_key_priority": ["cell_type"],
+      "donor_key_priority": ["donor_id"],
+      "canonical_label_key": "cell_type",
+      "canonical_ontology_key": "cell_type_ontology_term_id",
+      "raw_count_location": "raw.X",
+      "outer_folds": 4
+    }
+  },
+  "cohort": {
+    "cells_per_role": 8000,
+    "roles": ["reference", "calibration", "query"],
+    "donor_block_count": 4,
+    "donor_block_assignment": "deterministic_lpt_whole_donor",
+    "crossfit_query_block": "outer fold index",
+    "crossfit_calibration_block": "outer fold index modulo 4 plus 1",
+    "crossfit_reference_blocks": "the two remaining blocks",
+    "donor_order_seed": "SCRIVE-P39-DONOR-20261105",
+    "cell_selection_seed": "SCRIVE-P39-CELL-20261105",
+    "feature_holdout_fraction": 0.10,
+    "feature_holdout_seed": "SCRIVE-P39-HOLDOUT-20261105",
+    "positive_library_required": true,
+    "role_reassignment_permitted": false
+  },
+  "firewall": {
+    "independent_dataset": "C04",
+    "release_requires_structural_go": true,
+    "query_labels_available_to_selector": false,
+    "heldout_expression_available_to_selector": false,
+    "condition_variables_available_to_selector": false,
+    "source_embeddings_available_to_selector": false,
+    "all_four_label_free_folds_complete_before_any_outcome_release": true,
+    "independent_firewall_audit_required": true,
+    "C11_reuse_permitted": false,
+    "C12_outcome_release_permitted": false,
+    "C13_outcome_release_permitted": false,
+    "C14_reuse_permitted": false
+  }
+}

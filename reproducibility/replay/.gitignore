@@ -1,0 +1,13 @@
+GR_GSE206265/records/
+GR_GSE206265/results/
+GR_GSE206265/private/*
+!GR_GSE206265/private/reader/
+fixed/
+**/artifacts/
+**/data/
+*.h5ad
+*.rds
+*.RDS
+*.npz
+*.zip
+

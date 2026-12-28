@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "inherited outcome-blind evidence construction frozen before C19 expression or label-value access",
+  "reference_evidence": {
+    "metric": "cosine",
+    "k_neighbors": 15,
+    "kernel": "adaptive_exponential",
+    "local_bandwidth_neighbor": 15,
+    "class_frequency_power_in_equation": -0.25,
+    "class_balance_exponent_magnitude_in_implementation": 0.25,
+    "distance_floor": 1e-08,
+    "known_state_conformal_alpha": 0.05,
+    "probability_boundary_repair": "finite_nonnegative_one_ulp_only"
+  },
+  "group_construction": {
+    "within_donor": true,
+    "within_map_ontology_node": true,
+    "hard_cell_uncertainty_partition": false,
+    "minimum_group_size": 5,
+    "maximum_group_size": 80,
+    "master_seed": 20261105
+  },
+  "final_queue": {
+    "implementation": "P42 locked public build_scrive_order entry point",
+    "action_type": "singleton only",
+    "parameters_user_exposed": false,
+    "post_lock_parameter_change_permitted": false
+  }
+}

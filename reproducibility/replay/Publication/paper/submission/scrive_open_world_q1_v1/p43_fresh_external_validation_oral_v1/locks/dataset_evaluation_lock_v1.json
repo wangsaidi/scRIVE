@@ -1,0 +1,24 @@
+{
+  "completed_utc": "2026-11-04T19:00:11.869568+00:00",
+  "dataset_id": "C19",
+  "dataset_version_id": "072148e6-b563-44cf-a1b2-8162fa4b107c",
+  "decision": "C19_DATASET_AND_EVALUATION_PROTOCOL_FROZEN_BEFORE_H5AD_ACCESS",
+  "expression_accessed": false,
+  "h5ad_downloaded": false,
+  "h5ad_opened": false,
+  "label_values_accessed": false,
+  "locked_file_count": 7,
+  "locked_file_hashes": {
+    "p42_uniform_donor_robust_queue_v1/locks/scrive_method_lock_v1.json": "0fe43d89aefd32a2a61f8ff5e2b90fc9556b0fbffb1d6464996b726b7a09f929",
+    "p43_fresh_external_validation_oral_v1/DATASET_SELECTION_PROTOCOL.md": "3ad7bd3cf75dc9d6acdd6624c32f40adf016f2bd60efa05a63a8ae6e9a26863a",
+    "p43_fresh_external_validation_oral_v1/EXTERNAL_VALIDATION_PROTOCOL.md": "791b9546716607b4d16168371df27218704ec56ee82adeeb570e76cda74b02ed",
+    "p43_fresh_external_validation_oral_v1/METADATA_CANDIDATE_SCREEN.tsv": "a440fddb788f77f6389af657626177ef776d863f06e5c9188b1cb1684ecd8bb5",
+    "p43_fresh_external_validation_oral_v1/config/dataset_evaluation_registry_v1.json": "925f820b90e83648556838446bf979e81bad102a25e39aa772abc81bba1b8465",
+    "p43_fresh_external_validation_oral_v1/scripts/lock_dataset_evaluation_v1.py": "541d88302ea551141105eaba80a54c3729e15403c9056d2a67d81982b35bd4a4",
+    "p43_fresh_external_validation_oral_v1/tests/test_protocol_contract.py": "4216af7b6bb6a9b06a01d4d317b6e0f65ef663697a452abb3e662fe2fbc4b3ac"
+  },
+  "public_method_name": "scRIVE",
+  "query_outcomes_accessed": false,
+  "replacement_dataset_permitted": false,
+  "schema_version": "1.0"
+}

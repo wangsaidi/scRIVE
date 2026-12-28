@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen after metadata-only C19 schema audit and before expression or label-value access",
+  "scientific_role": "prospective four-fold donor-held-out fresh external confirmation of the locked P42 singleton queue",
+  "cohort_materialization": {
+    "cells_per_role": 8000,
+    "positive_library_required": true,
+    "allocation": "equal-weight capacity-capped apportionment with stable-hash remainder ties",
+    "cell_selection": "ascending SHA256 of dataset, fold, role, donor, seed, and cell ID",
+    "role_order": [
+      "reference",
+      "calibration",
+      "query"
+    ],
+    "donor_overlap_within_execution_unit_permitted": false,
+    "cell_overlap_within_execution_unit_permitted": false
+  },
+  "representation": {
+    "input_features": "selector partition only",
+    "normalization": "library_size_10000_then_log1p",
+    "feature_ranking": "population_variance_descending_then_feature_id",
+    "feature_count": 2000,
+    "latent_method": "TruncatedSVD",
+    "latent_components": 50,
+    "algorithm": "randomized",
+    "n_iter": 5,
+    "n_oversamples": 10,
+    "tolerance": 0.0,
+    "random_state": 20261105,
+    "fit_scope": "reference_calibration_query_joint_label_free_transductive",
+    "two_dimensional_coordinates_as_input": false
+  },
+  "reference_semantics": {
+    "reference_class_identifier": "canonical Cell Ontology term ID",
+    "class_to_node_mapping": "identity",
+    "reference_labels_available": true,
+    "calibration_labels_available": false,
+    "query_labels_available": false
+  },
+  "semantic_grouping": {
+    "stratum": "donor_id by cellwise MAP Cell Ontology node",
+    "target_group_size": 32,
+    "minimum_group_size": 5,
+    "maximum_group_size": 80,
+    "centroid_refinement_rounds": 2,
+    "master_seed": 20261105,
+    "hard_cell_uncertainty_partition": false,
+    "subminimum_policy": "retain one explicit forced-singleton group within donor and MAP node"
+  },
+  "group_evidence": {
+    "credible_anchor_mass": 0.8,
+    "cross_donor_recurrence_knn": 6,
+    "unknown_weights": {
+      "conformal_nonconformity": 0.35,
+      "reference_support_deficit": 0.45,
+      "cross_donor_recurrence": 0.2
+    },
+    "novelty_anchor_backoff_threshold": 0.5,
+    "novelty_anchor_backoff_levels": 1,
+    "epsilon": 1e-08
+  },
+  "region_eligibility": {
+    "minimum_group_size": 20,
+    "minimum_credible_anchor_mass": 0.8,
+    "maximum_unknown_probability": 0.5,
+    "require_aggregate_group_map_equals_cell_stratum": true,
+    "failure_action": "singleton retained in every queue"
+  },
+  "feature_firewall": {
+    "holdout_rule": "first 64 SHA256 bits below floor(2^64/10)",
+    "heldout_fraction": 0.1,
+    "heldout_expression_available_to_selector": false,
+    "condition_variables_available_to_selector": false,
+    "source_embeddings_available_to_selector": false
+  },
+  "inherited_component_hashes": {
+    "P42_method_lock_sha256": "0fe43d89aefd32a2a61f8ff5e2b90fc9556b0fbffb1d6464996b726b7a09f929",
+    "ontology_release": "v2026-06-08",
+    "ontology_obographs_sha256": "85d3febd49c248fd78ed88c7b6f6233b31705ba875133dba547b8ca103210e30"
+  }
+}

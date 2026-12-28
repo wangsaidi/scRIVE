@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "status": "frozen before C19 expression, label-value, or query-outcome access",
+  "label_source": "author_label",
+  "technical_label_policy": {
+    "excluded_exact_values": [
+      "",
+      "unknown",
+      "unassigned",
+      "doublet",
+      "low quality",
+      "low_quality",
+      "nan",
+      "none",
+      "__SCRIVE_MISSING__"
+    ]
+  },
+  "rare_state_thresholds": {
+    "primary_minimum_prevalence": 0.0005,
+    "primary_maximum_prevalence": 0.02,
+    "primary_minimum_cells": 30,
+    "primary_minimum_donors": 3,
+    "primary_minimum_recurrent_donors": 2,
+    "primary_minimum_cells_per_recurrent_donor": 5,
+    "secondary_minimum_prevalence": 0.0002,
+    "secondary_maximum_prevalence": 0.02,
+    "secondary_minimum_cells": 20,
+    "resolved_action_minimum_cells": 5,
+    "resolved_action_minimum_fraction": 0.5
+  },
+  "action_budgets": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "primary_comparator": "FacilityLocation",
+  "secondary_comparators": [
+    "DirectFine",
+    "EntropyQueue",
+    "CoreSetKCenter",
+    "GreedyLargest",
+    "RandomSingleton_mean100"
+  ],
+  "bootstrap": {
+    "unit": "query donor within fold",
+    "replicates": 10000,
+    "seed": 20261105,
+    "fold_aggregation": "equal-weight mean of four independently donor-resampled folds",
+    "confidence_interval": "paired percentile 2.5 and 97.5"
+  },
+  "confirmatory_gate": {
+    "all_four_folds_require_nonempty_primary_rare_set": true,
+    "each_fold_scRIVE_minus_FacilityLocation_rare_point_must_be_at_least": 0.0,
+    "each_fold_scRIVE_minus_FacilityLocation_common_point_must_exceed": -0.02,
+    "aggregate_rare_difference_point_must_exceed": 0.0,
+    "aggregate_rare_difference_lower_95_must_exceed": 0.0,
+    "aggregate_common_difference_lower_95_must_exceed": -0.02,
+    "all_structural_and_firewall_certificates_required": true
+  },
+  "secondary_inference": {
+    "multiplicity_correction": "Holm",
+    "family": "scRIVE paired contrasts against all registered secondary comparators",
+    "alpha": 0.05
+  },
+  "post_release_policy": {
+    "dataset_replacement_permitted": false,
+    "threshold_change_permitted": false,
+    "method_parameter_change_permitted": false,
+    "negative_result_suppression_permitted": false
+  }
+}

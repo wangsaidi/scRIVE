@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "public_method_name": "scRIVE",
+  "method_role": "uniform_donor_robust_submodular_singleton_review_queue",
+  "action_semantics": "one query group per review action; pooled actions are forbidden",
+  "required_inputs": [
+    "reference-class posterior per query group",
+    "query group size",
+    "stable query group identifier",
+    "observable donor or sample identifier"
+  ],
+  "objective": {
+    "facility_coverage_weight": 0.5,
+    "uniform_global_class_coverage_weight": 0.3,
+    "uniform_donor_class_coverage_weight": 0.2,
+    "rarity_exponent": 0.0,
+    "class_weights": "uniform across reference classes",
+    "group_similarity": "Hellinger affinity of reference-class posteriors",
+    "facility_neighbor_count": 32,
+    "class_mass_pseudocount": "median query group size; algebraically inactive when rarity_exponent is zero"
+  },
+  "sequence": {
+    "algorithm": "deterministic exact greedy marginal gain",
+    "tie_break": "ascending canonical group_id",
+    "complete_coverage": true,
+    "reverse_input_replay_required": true
+  },
+  "guarantee": "each cardinality prefix has the standard 1-minus-1/e monotone-submodular greedy guarantee",
+  "safety": {
+    "pooled_actions_permitted": false,
+    "pair_incompatibility_rate": 0.0
+  },
+  "development_dataset": "C04",
+  "development_decision": "PROMOTE_TO_FRESH_EXTERNAL_VALIDATION",
+  "independent_confirmation_claimed": false,
+  "fresh_external_validation_required": true
+}

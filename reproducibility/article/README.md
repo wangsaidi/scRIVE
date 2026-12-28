@@ -1,4 +1,6 @@
-# Manuscript reproduction guide
+# Earlier manuscript reproduction guide
+
+For the newer analysis and GSE206265, see [replay](../replay/README.md). This directory preserves the earlier edition.
 
 Use this directory for the manuscript edition. The [v1.1.0 release](https://github.com/wangsaidi/scRIVE/releases/tag/v1.1.0)
 supplies immutable inputs; its original workbook, figure captions and plates are not the final article edition.

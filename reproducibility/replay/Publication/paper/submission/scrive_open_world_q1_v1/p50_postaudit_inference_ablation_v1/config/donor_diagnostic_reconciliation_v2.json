@@ -1,0 +1,11 @@
+{
+  "analysis_status": "post_hoc_gate_logic_correction",
+  "common_state_safety_margin": -0.02,
+  "metric_values_may_change_from_v1": false,
+  "minimum_evaluable_donor_fraction": 0.8,
+  "primary_comparator": "FacilityLocation",
+  "primary_metric": "budget_auc",
+  "primary_label_family": "primary_rare",
+  "rationale": "A donor without any outcome-resolving rare action is not evaluable for a within-donor ranking endpoint. Improvement of the common-state endpoint satisfies, rather than violates, a no-material-loss safety criterion.",
+  "total_query_donors": 28
+}
