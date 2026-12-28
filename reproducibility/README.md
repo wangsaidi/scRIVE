@@ -1,6 +1,6 @@
 # Frozen v1.1.0 inputs and original release analyses
 
-For the current fixed-group replay and GSE206265 analysis, see the [replay guide](replay/README.md). The [earlier article companion](article/README.md) predates this analysis.
+For the current fixed-group replay and GSE206265 analysis, see the [replay guide](replay/README.md). For Table 1 and the current quantitative figures, see the [Supplemental Code 2 guide](figures/README.md). The [earlier article companion](article/README.md) predates this analysis.
 The commands and TSVs below reproduce the original release. Its figure layouts and table notes predate the article edition.
 
 The software quickstart uses synthetic data; the four oral queue checks below use a real atlas.

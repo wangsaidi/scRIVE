@@ -5,7 +5,7 @@ It takes group sizes, donor IDs and reference-class probabilities and returns on
 deterministic queue. A larger review budget takes a longer prefix of that same
 queue. scRIVE does not cluster cells, generate reference predictions or call novel cell types.
 
-[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduction code and GSE206265](reproducibility/replay/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
+[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduction code and GSE206265](reproducibility/replay/README.md) | [Table 1 and figure code](reproducibility/figures/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
 
 This source package pairs the frozen scRIVE 1.1.0 algorithm with the companion materials for
 *scRIVE: Donor-aware ranking of cell groups for budgeted review of single-cell atlases*
@@ -62,6 +62,7 @@ For method constants and provenance see the [method lock](provenance/scrive_meth
 | Locate the original atlas, DOI, version and file checksum | [Dataset registry](reproducibility/datasets.tsv) |
 | Check the current source, replay with Supplemental Code 1, or inspect GSE206265 | [Replay guide](reproducibility/replay/README.md) |
 | Read the earlier edition's supplementary tables | [Earlier workbook](reproducibility/article/Supplementary_Tables_S1-S5.xlsx) |
+| Check Table 1 or redraw Figures 2-7 and S1-S7 with Supplemental Code 2 | [Figure guide](reproducibility/figures/README.md) |
 | Replay four real queues, check Table S3b, redraw the earlier plates or check that edition's Supplementary Data 1 | [Earlier article guide](reproducibility/article/README.md) |
 | Inspect the original tabular exports and the seven frozen assets | [Release archive guide](reproducibility/README.md) |
 | Build a wheel from the sdist and test a clean installation | `python scripts/verify_release.py` |

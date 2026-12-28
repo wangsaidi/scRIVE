@@ -1,0 +1,11 @@
+__pycache__/
+output/
+*.zip
+*.tsv
+*.tsv.gz
+*.npz
+*.pdf
+*.svg
+*.docx
+*.xlsx
+
