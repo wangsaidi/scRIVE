@@ -99,10 +99,10 @@ def budgets(p):
         p.text(x+w-1.3,y+11.28,str(exact[:,j].sum())+'/50 exact',6.33,ha='right')
     def panel(x,z,w,h,xl,yl,xt,yt,role,xtitle,ytitle):
         ax=axis3(p,x,z,w,h,xl,yl,xt,yt,role)
-        xtext(p,x+w/2,z+h+5.15,xtitle)
+        xtext(p,x+w/2,z+h+5.32,xtitle)
         p.text(x-(8.02 if role=='scores' else 5.62),z+h/2,ytitle,6.3,rotation=90,rotation_mode='anchor')
         return ax
-    z=y+15.55;h=13.7
+    z=y+15.50;h=13.42
     geom=[(12.16+38.34*j,28.84) for j in range(3)]+[(127.18,31.84)]
     for kind,(x,w) in enumerate(geom):
         if kind<2:
@@ -123,7 +123,7 @@ def budgets(p):
                 for row in loss:ax.plot([1,2,3],row,c=muted,lw=.36,alpha=.55)
                 ax.plot([1,2,3],loss[1],c=navy,lw=1.07,zorder=5)
                 for i in range(3):ax.plot(i+1,loss[1,i],marker=km[i],ms=3.94,mfc=kc[i],mec=ink,mew=.57,zorder=6)
-    z=y+37.13;h=13.65
+    z=y+37.49;h=13.46
     for j,(a,b1) in enumerate([(0,1),(0,2),(1,2)]):
         x,w=geom[j]
         ax=panel(x,z,w,h,limits,limits,ticks,ticks,'pairs','Loss at k = '+str(2*a+2)+' (%)','Loss at k = '+str(2*b1+2)+' (%)')
@@ -134,19 +134,19 @@ def budgets(p):
     # One column per instance for both the maximum and its three constituent losses.
     x=128.18;w=30.84
     ax=axis3(p,x,z,w,4.05,(0,51),(0,3.48),[],[0,3],'max')
-    p.text(x-5.14,z+1.64,'Max (%)',6.21,rotation=90,rotation_mode='anchor')
+    p.text(x-5.65,z+.34,'Max (%)',6.21,rotation=90,rotation_mode='anchor')
     ax.vlines(ix,0,worst[by_worst],colors=navy,lw=.6)
     ax.scatter(ix,worst[by_worst],s=1.81,c=sky,ec='none')
     ax.scatter(50,worst[1],s=24.81,ec=ink,fc='none',lw=.52,clip_on=False)
-    hh=2.71
+    hh=2.66
     for j in range(3):
-        yy=z+6.38+j*hh
+        yy=z+5.72+j*hh
         p.text(x-1.18,yy+hh*.47,bms[j],6.2,True,klabel[j],ha='right')
         for i,val in enumerate(loss[by_worst,j]):
             p.box(x+w*(i+.5)/51,yy,w/51,hh-.16,wash(kc[j],.056+.94*val/3.2))
-    p.box(x+49.5*w/51,z+6.34,w/51,hh*3.0,'none',ink,.48,5)
-    for i in [1,25,50]:p.text(x+i*w/51,z+h+2.59,i,6.27,col=mid)
-    xtext(p,x+w/2,z+h+5.54,'Rank by worst scRIVE loss')
+    p.box(x+49.5*w/51,z+5.68,w/51,hh*3.0,'none',ink,.48,5)
+    for i in [1,25,50]:p.text(x+i*w/51,z+h+2.01,i,6.27,col=mid)
+    xtext(p,x+w/2,z+h+5.19,'Rank by worst scRIVE loss')
 
 
 levels=[0,.5,1,1.5,2,3,5]
@@ -167,7 +167,7 @@ def chains(p):
     p.text(127.56,y+4.65,'All-chain IQR',6.36,ha='left')
     mark(p,145.28,y+4.65,'white','Instance 01',ec=ink,sz=4.64)
     left=right=0
-    x=11.71+left;z=y+10.32;w=36.51;h=13.89
+    x=11.71+left;z=y+10.23;w=36.51;h=13.54
     ax=axis3(p,x,z,w,h,(-.07,3.36),(-4,105),[0,1,2,3],[0,50,100],'steps')
     ax.axvline(1,lw=.83,c=mid,ls=rule)
     for vals,col,mm in [(lo,gold,'D'),(hi,sky,'o')]:
@@ -177,7 +177,7 @@ def chains(p):
     xtext(p,x+w*.5,z+h+5.08,'Permitted loss (%)')
     p.text(L+left+.37,z+h/2,'Instances (%)',6.38,rotation=90,rotation_mode='anchor')
     for i,(name,n) in enumerate(zip(['scRIVE within 1%','Attainable but missed','No chain within 1%'],np.bincount(flag))):
-        yy=y+33.59+3.08*i
+        yy=y+32.92+3.33*i
         mark(p,L+left+1.06,yy,stripcolors[i],name,'s',sz=5.38)
         outcome(p,L+left+1.06,yy,i)
         p.text(x+w,yy,f'{n}/50',6.49,True,ha='right')
@@ -196,8 +196,8 @@ def chains(p):
     for i,s in enumerate(flag):
         p.box(x+i*w/50+.07,y+24.98,w/50-.14,2.04,stripcolors[s])
         outcome(p,x+(i+.5)*w/50,y+26.00,s)
-    p.text(x-2.44,y+26.12,'1%',6.25,True,ha='right')
-    z=y+27.68;hh=2.875
+    p.text(x-1.32,y+26.05,'1%',6.25,True,ha='right')
+    z=y+27.58;hh=2.83
     counts=tab[levels].values[order].T
     for i,level in enumerate(levels):
         p.text(x-1.32,z+(i+.5)*hh,f'{level:g}',6.23,i==2,ha='right')
@@ -213,14 +213,14 @@ grayset='#C2CFD7'
 def endpoints(p):
     y=Yd
     header(p,3,L,y,R)
-    p.text(67.14,y+4.65,'Instance 01, k = 4',6.29,True,mid)
-    mark(p,78.54,y+4.65,grayset,'Excluded')
+    p.text(67.10,y+4.65,'Instance 01, k = 4',6.29,True,mid)
+    mark(p,79.00,y+4.65,grayset,'Excluded')
     mark(p,92.39,y+4.65,shared,'Feasible')
     mark(p,105.84,y+4.65,gold,'Best feasible','D')
-    mark(p,123.64,y+4.65,sky,'scRIVE')
+    mark(p,123.26,y+4.65,sky,'scRIVE')
     mark(p,136.20,y+4.65,'white','Max. facility + global',ec=plum,sz=4.77)
     for j,(left,span) in enumerate(width_by(3)):
-        xx=left+7.07;ww=span-7.98;z=y+13.80;h=15.43
+        xx=left+7.07;ww=span-7.98;z=y+13.44;h=15.12
         ok=legal[j];win=winners[j]
         p.text(left,y+10.76,['No fixed groups','E08 fixed','E08 + E10 fixed'][j],7.26,True,ha='left')
         p.text(left+span,y+10.76,f'{ok.sum()} sets',6.57,col=mid,ha='right')
@@ -235,25 +235,25 @@ def endpoints(p):
         if j==2:ax.scatter(proj[rival],don[rival],s=39,fc='none',ec=plum,lw=.78,zorder=6)
         signs(ax,(proj[actual],don[actual]),(proj[win],don[win]),3.93 if j!=2 else 3.36)
         p.text(xx-6.58,z+h/2,'Donor (mOU)',6.29,rotation=90,rotation_mode='anchor')
-        xtext(p,xx+ww/2,z+h+5.11,'Facility + global (mOU)')
-        ax=p.ax(xx,y+35.72,ww,2.59,group='quantiles')
+        xtext(p,xx+ww/2,z+h+5.24,'Facility + global (mOU)')
+        ax=p.ax(xx,y+34.82,ww,2.59,group='quantiles')
         ax.set(xlim=(550,635),ylim=(-1,1))
         medseg(ax,tot[ok],0,shared,2.92)
         signs(ax,(tot[actual],0),(tot[win],0),3.12)
-        p.text(left+.1,y+37.36,'Total',6.31,True,ha='left')
-        for s in [550,590,630]:p.text(xx+ww*(s-550)/85,y+40.21,s,6.22,col=mid)
-    p.rule(L,y+41.77,R,y+41.77,line,.52)
+        p.text(left+.1,y+36.10,'Total',6.31,True,ha='left')
+        for s in [550,590,630]:p.text(xx+ww*(s-550)/85,y+39.10,s,6.22,col=mid)
+    p.rule(L,y+40.89,R,y+40.89,line,.52)
     # All totals score completed four-group sets; the two right-hand rows share E08 and E10.
     def matrix(x,w,head,labels,values,cs,delta):
-        step=3.03 if delta else 3.93
-        p.text(x,y+43.37,head,6.49,True,ha='left')
-        l=x+(24.4 if delta else 21.85)
+        step=3.30 if delta else 4.26
+        p.text(x,y+42.67,head,6.49,True,ha='left')
+        l=x+(21.8 if delta else 21.25)
         cell=(x+w-l)/4
         for j,col in enumerate(terms_c+[grey]):
             cx=l+cell*(j+.5)
-            p.text(cx,y+43.37,((['ΔFacility','ΔGlobal','ΔDonor','Best'] if delta else tnames+['Total'])[j]),6.36,True,(term_labels+[ink])[j])
+            p.text(cx,y+42.67,((['ΔFacility','ΔGlobal','ΔDonor','Best'] if delta else tnames+['Total'])[j]),6.36,True,(term_labels+[ink])[j])
             for i,lab in enumerate(labels):
-                yy=y+(46.26 if delta else 47.00)+i*step
+                yy=y+(45.95 if delta else 46.80)+i*step
                 if not j:
                     if not delta:p.dot(x+1.09,yy,'none' if not i else sky,4.32,'o',plum if not i else 'none',.8)
                     p.text(x+(0 if delta else 3.32),yy,lab,6.25,True,cs[i],ha='left')
@@ -271,9 +271,23 @@ def render():
     p=Plate('A',77,H,'','')
     assert np.isclose(p.fig.get_figwidth()*25.4,width_mm)
     for obj in [*p.fig.texts,*p.fig.artists]:obj.remove()
-    selection(p);budgets(p);chains(p);endpoints(p)
+    selection(p)
+    start=len(p.fig.texts)
+    budgets(p)
+    chains(p)
+    endpoints(p)
     from printlayout import typeset    
     typeset(p.fig)
+    for t in p.fig.texts[start:]:
+        if t.get_fontsize()>8.1: continue
+        x,y=t.get_position()
+        h=(1-y)*H
+        if Yb+8<h<Yc or Yc+8<h<Yd or h>Yd+8:
+            t.set_fontsize(8.50 if h>Yd+41 else 8.35)
+    for ax in p.fig.axes:
+        if (1-ax.get_position().y1)*H>Yb:
+            for t in ax.get_xticklabels()+ax.get_yticklabels():
+                t.set_fontsize(8.30)
     p.fig.canvas.draw()
     collect=lambda groups:[ids for ids in groups.values() if len(ids)>1]
     tag='Figure7'

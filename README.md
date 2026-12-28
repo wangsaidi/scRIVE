@@ -8,9 +8,13 @@ queue. scRIVE does not cluster cells, generate reference predictions or call nov
 [中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduction code and GSE206265](reproducibility/replay/README.md) | [Table 1 and figure code](reproducibility/figures/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
 
 This source package pairs the frozen scRIVE 1.1.0 algorithm with the companion materials for
-*scRIVE: Donor-aware ranking of cell groups for budgeted review of single-cell atlases*
+*scRIVE ranks cell groups across donors for budgeted review of single-cell atlases*
 by Saidi Wang, Yongle Cheng, Zhihui Sun, Chunrong Wu, Jiayuan Yan and Di Jiao.
 The article companion is not a new ranking method or a replacement for the v1.1.0 release assets.
+
+For the current article, begin with the [reviewer guide](reproducibility/figures/README.md).
+Use the unchanged Code 1 archive for replay and Code 2 for Table 1 and Figure S7.
+The title and repository status recorded in Code 1 refer to an earlier draft.
 
 ## Install and run
 

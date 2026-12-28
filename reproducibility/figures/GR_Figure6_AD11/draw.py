@@ -26,9 +26,9 @@ tints=[sky,pale,grey,mid]
 joint_sizes=[[2.33,3.05,3.94],[1.54,2.02,2.92]]
 # One scale factor for all 27 plots. The four-point padding does not change AUC.
 cell_w=14.72
-cell_h=10.0
+cell_h=9.85
 unit_area=.87
-delta_h=2.67
+delta_h=2.47
 def keydot(p,x,y,fc,label,ec='none',mark='o',sz=4.1):
     p.dot(x,y,fc,sz,mark,ec,.65)
     p.text(x+2.25,y,label,6.7,ha='left')
@@ -153,7 +153,7 @@ def auc_cell(p,x,y,s,t,g):
     p.box(x,y,cell_w,3.16,wash(col,weight))
     p.text(x+cell_w/2,y+1.655,f'{mean:+.2f}'.replace('-','−'),6.62,True,
            ink if weight<.85 else 'white')
-    top=y+3.55
+    top=y+3.61
     ax=p.ax(x,top,cell_w,cell_h,group=('c.scatter',g))
     ax.set(xlim=(-4,104),ylim=(-4,104))
     ax.plot([0,100],[0,100],color='#91A7B6',lw=.49,ls=rule,zorder=1)
@@ -167,8 +167,14 @@ def auc_cell(p,x,y,s,t,g):
     assert (clearance>rad[:,None]).all()
     ax.scatter(*pos[order].T,s=counts[order]*unit_area,c=fc,ec='white',lw=.112,alpha=.95,zorder=2)
     p.box(x,top,cell_w,cell_h,'none',muted,.42,z=2)
+    # One shared vertical scale per row. The ticks mark the unpadded AUC domain.
+    if t==0 and g==0:
+        for v in (0,100):
+            yy=top+cell_h*(104-v)/108
+            p.rule(x-.56,yy,x,yy,mid,.47)
+            p.text(x-.9,yy,v,6.42,col=mid,ha='right')
     dx=np.sort(vals)
-    sub=p.ax(x,y+13.78,cell_w,delta_h,group=('c.delta',g))
+    sub=p.ax(x,y+13.91,cell_w,delta_h,group=('c.delta',g))
     sub.set(xlim=(-.5,39.5),ylim=(-80,60))
     sub.axhline(0,c=line,lw=.44)
     for series,tone in [(dx.clip(min=0),sky),(dx.clip(max=0),grey)]:
@@ -287,11 +293,17 @@ def render():
     for obj in [*p.fig.texts,*p.fig.artists]:obj.remove()
     targets(p)
     both(p)
+    start=len(p.fig.texts)
     decoys(p)
+    labels=p.fig.texts[start:]
     waiting(p)
     paired(p)
     from printlayout import typeset    
     typeset(p.fig)
+    for t in labels:
+        if t.get_text().startswith(('+','−')): t.set_fontsize(8.85)
+        elif t.get_text().endswith('decoys'): t.set_fontsize(8.7)
+        elif t.get_fontsize()<8.35: t.set_fontsize(8.35)
     p.fig.canvas.draw()
     collect=lambda groups:[ids for ids in groups.values() if len(ids)>1]
     require_matplotlib_panel_alignment(p.fig,row_groups=collect(p.rows),column_groups=collect(p.cols),

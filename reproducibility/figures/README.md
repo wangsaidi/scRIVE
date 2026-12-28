@@ -10,6 +10,25 @@ Use [Supplemental Code 1](../replay/README.md) for the fixed-group replay
 and GSE206265 analysis. The seven v1.1.0 assets are from an earlier edition
 and do not replace the supplements below.
 
+## Which check to run
+
+- For fixed-group replay, use `replay.py all` in Supplemental Code 1.
+  Its historical README predates the public blood scripts.
+- For the gene screen and paired simulations, run `check_evidence.py` in
+  Supplemental Data 1. This checks file digests but does not recompute
+  the blood results.
+- For the blood endpoints and Table 1, follow the instructions below for
+  `checks.py` in Code 2. Use `blood.py` to regenerate Figure S7.
+  A failed study replication criterion does not signal a failed software test.
+- The paired dense/sparse timings in Figure S6 and the single-run dense
+  measurements in Table S5h are archived observations, not reproducible
+  wall-clock targets.
+
+The previous [figure source snapshot](https://github.com/wangsaidi/scRIVE/tree/41278ed2ca128b8f53769902e0042da733bdfbf4/reproducibility/figures)
+matches the previous Code 2 archive only. This version revises typography
+and spacing in Figures 6 and 7 and corrects the panel index and instructions.
+The ranking implementation, analytical inputs and numeric checks are unchanged.
+
 ## Check the sources
 
 From this directory, run `python -B prepare.py` to verify the 57 files against

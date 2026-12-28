@@ -21,7 +21,7 @@ authors:
   email: jiaodi528625@163.com
 preferred-citation:
   type: unpublished
-  title: 'scRIVE: Donor-aware ranking of cell groups for budgeted review of single-cell atlases'
+  title: 'scRIVE ranks cell groups across donors for budgeted review of single-cell atlases'
   authors:
   - family-names: Wang
     given-names: Saidi
