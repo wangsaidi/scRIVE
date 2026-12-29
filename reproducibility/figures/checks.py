@@ -61,15 +61,15 @@ def audit(folder):
     assert (delta.two_donor_auc>0).all() and (m.loc[S].two_donor_auc>m.loc[G].two_donor_auc).all()
     print('S3g-j: 10 queues, four folds, 65 state-fold pairs. Random baseline uses archived averages.')
     names=['Oral mucosa','Blood','Kidney','Heart','Colorectal cancer','Skeletal muscle']
-    from reconstruct import oral_row, blood_row, retrospective, check_print
+    from reconstruct import oral_row, blood_row, retrospective, check_s4f
     observed = [oral_row(folder,oral.set_index(['unit_id','method_id']),table),
                 blood_row(data,table,m,states,protein),*retrospective(table)]
     rows=[[name,*values]for name,values in zip(names,observed,strict=True)]
-    check_print(rows,folder/'scRIVE_Genome_Research.docx')
+    check_s4f(rows,table)
     assert all(r[3]>r[1] for r in rows) and sum(r[4]>r[6] for r in rows)==5 and rows[2][4]==rows[2][6]
     (here/'output').mkdir(exist_ok=True)
-    pd.DataFrame(rows,columns=['Dataset']+[family+' '+method for family in ('Rare','Common') for method in (S,F,R)]).to_csv(here/'output/Table1.tsv',sep='\t',index=False)
+    pd.DataFrame(rows,columns=['Dataset']+[family+' '+method for family in ('Rare','Common') for method in (S,F,R)]).to_csv(here/'output/Table_S4f.tsv',sep='\t',index=False)
     w.close();data.close()
-    print('Table 1: 36 AUCs reconstructed from fixed oral groups, blood and retrospective ranks. Replication failed.')
+    print('Verification passed. Study result: the blood cohort did not meet the prespecified replication criteria.')
     return m,states,protein
 if __name__=='__main__':audit(Path(sys.argv[1]))

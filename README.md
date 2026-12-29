@@ -5,7 +5,7 @@ It takes group sizes, donor IDs and reference-class probabilities and returns on
 deterministic queue. A larger review budget takes a longer prefix of that same
 queue. scRIVE does not cluster cells, generate reference predictions or call novel cell types.
 
-[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduction code and GSE206265](reproducibility/replay/README.md) | [Table 1 and figure code](reproducibility/figures/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
+[中文教程](docs/TUTORIAL.zh-CN.md) | [Reproduction code and GSE206265](reproducibility/replay/README.md) | [Table S4f and figure code](reproducibility/figures/README.md) | [Data sources](reproducibility/datasets.tsv) | [Cite the software or manuscript](CITATION.cff)
 
 This source package pairs the frozen scRIVE 1.1.0 algorithm with the companion materials for
 *scRIVE ranks cell groups across donors for budgeted review of single-cell atlases*
@@ -18,7 +18,8 @@ Use both directories from the same commit linked in Data access. Match the
 original ZIPs against the [Code 1 checksum](reproducibility/replay/supplement.sha256)
 and [Code 2 checksum](reproducibility/figures/supplement.sha256) before starting.
 Code 1 replays the fixed-group analyses. Code 2 checks the blood results and
-Table 1 and redraws Figure S7. Each revision checks its own pair of ZIPs.
+all 36 recall AUCs in Supplemental Table S4f and redraws Figure S7.
+Use the article workbook, not the older release workbook. No Word file is needed.
 Use the revision in the paper, not a moving branch or the v1.1.0 tag.
 
 ## Install and run
@@ -72,7 +73,7 @@ For method constants and provenance see the [method lock](provenance/scrive_meth
 | Check the current source, replay with Supplemental Code 1, or inspect GSE206265 | [Replay guide](reproducibility/replay/README.md) |
 | Download fixed inputs, plotting sources and aggregate outcomes | [Reproduction archives](reproducibility/archives/README.md) |
 | Read the earlier edition's supplementary tables | [Earlier workbook](reproducibility/article/Supplementary_Tables_S1-S5.xlsx) |
-| Check Table 1 or redraw Figures 2-7 and S1-S7 with Supplemental Code 2 | [Figure guide](reproducibility/figures/README.md) |
+| Check Table S4f or redraw Figures 2-7 and S1-S7 with Supplemental Code 2 | [Figure guide](reproducibility/figures/README.md) |
 | Replay four real queues, check Table S3b, redraw the earlier plates or check that edition's Supplementary Data 1 | [Earlier article guide](reproducibility/article/README.md) |
 | Inspect the original tabular exports and the seven frozen assets | [Release archive guide](reproducibility/README.md) |
 | Build a wheel from the sdist and test a clean installation | `python scripts/verify_release.py` |

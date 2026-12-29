@@ -2,7 +2,7 @@
 
 This snapshot contains all 54 Python files, the dependency list, license
 and data credits from the matching Supplemental Code 2. It covers the
-Table 1 checks, Figures 2 through 7 and Supplemental Figures S1 through S7.
+Table S4f checks, Figures 2 through 7 and Supplemental Figures S1 through S7.
 The [archives](../archives/README.md) contain the input tables and the
 illustrative profiles for Figure 1, not the original schematic artwork.
 
@@ -17,7 +17,7 @@ and do not replace the supplements below.
 - For the gene screen and paired simulations, run `check_evidence.py` in
   Supplemental Data 1. This checks file digests but does not recompute
   the blood results.
-- For the blood endpoints and Table 1, follow the instructions below for
+- For the blood endpoints and Table S4f, follow the instructions below for
   `checks.py` in Code 2. Use `blood.py` to regenerate Figure S7.
   A failed study replication criterion does not signal a failed software test.
 - The paired dense/sparse timings in Figure S6 and the single-run dense
@@ -54,8 +54,13 @@ with derived material.
 Place the original `Supplemental_Code_1.zip` and `Supplemental_Data_1.zip`
 from the [archives](../archives/README.md) beside the article's
 `Supplemental_Tables_S1-S5.xlsx` in a local input directory.
-Include `scRIVE_Genome_Research.docx` there to compare the printed Table 1
-as well. Without Word the numerical checks still run and report the omission.
+Use the article workbook containing S4f, not the frozen v1.1.0 workbook.
+No manuscript file is needed. The script reconstructs rare- and common-state
+recall AUCs from archived groups and ranks for oral mucosa, blood and four
+retrospective atlases. The development atlas is excluded. It checks the
+headers, six dataset labels and all 36 cached values in `S4!A264:G270`
+at absolute tolerance 1e-10. Rotation denotes PredictedClassRoundRobin.
+Use the original workbook with its formula results intact.
 From the prepared directory, in a fresh environment, run
 
 ```text
@@ -66,9 +71,9 @@ python -B blood.py /path/to/inputs
 ```
 
 Use normal Python, not `-O`. See the prepared `README.txt` for tested
-versions, font requirements and individual figure commands. The scripts use
-archived outcomes, not a new mapping or simulation. The message
-`Replication failed` describes the prespecified blood result, not a software
-error. Check the exit status for execution failures. Outputs are written
+versions, font requirements and individual figure commands. A successful
+check reports `S4f: 36/36` and writes `output/Table_S4f.tsv`. Missing or
+mismatched values cause a nonzero exit. The negative blood replication
+result is a study outcome, not a software error. Outputs are written
 locally under `output/` and in the figure subdirectories.
 

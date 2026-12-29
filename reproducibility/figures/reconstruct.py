@@ -1,8 +1,7 @@
-"""Rebuild Table 1 and S7 from archived groups and ranks, not workbook summaries."""
+"""Rebuild S4f and S7 from archived groups and ranks, not workbook summaries."""
 from pathlib import Path
 import io, json, hashlib
 from zipfile import ZipFile
-from xml.etree import ElementTree as ET
 import numpy as np
 import pandas as pd
 
@@ -29,7 +28,7 @@ def area(n,ranks):
 
 def oral_row(folder,oral,table):
     archive=folder/'Supplemental_Code_1.zip'
-    require(hashlib.sha256(archive.read_bytes()).hexdigest()=='718c3021a43064e7329777b5c717235ece3a97a0f1e0d355e554d79443166acd',
+    require(hashlib.sha256(archive.read_bytes()).hexdigest()=='3c1f2b4fd4d0652fd18db1e667e2597ee7b1eef8eb1514aececf9ea1dade635d',
             'Code 1 must be the unmodified archive cited in Data access')
     folds={}
     with ZipFile(archive) as code:
@@ -144,19 +143,24 @@ def retrospective(table):
     return [[agg.loc[(a,m,f),'auc']for f in families for m in methods]
             for a in ['adult_kidney','adult_heart','colorectal_cancer','skeletal_muscle']]
 
-def check_print(rows,manuscript):
-    expected=[[row[0]]+[f'{x:.4f}'for x in row[1:]] for row in rows]
-    if manuscript.exists():
-        with ZipFile(manuscript)as z:
-            doc=ET.fromstring(z.read('word/document.xml'))
-        ns='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
-        matches=[]
-        for tbl in doc.iter(ns+'tbl'):
-            cells=[[''.join(t.text or '' for t in c.iter(ns+'t'))for c in r.findall(ns+'tc')]
-                   for r in tbl.findall(ns+'tr')]
-            if any(r and r[0]=='Oral mucosa'for r in cells):matches.append(cells[2:])
-        require(matches==[expected],'Table 1: Word rows differ from the printed values')
-        print('Table 1: 36/36 values and dataset labels agree with Word.')
-    else:
-        print('Word comparison skipped. Place scRIVE_Genome_Research.docx beside the supplements to enable it.')
+def check_s4f(rows, table):
+    """Check the actual reader-facing summary, independently of its source cells."""
+    title = table(4, 261, 261, 1)
+    require(title and str(title[0][0]).split()[:1] == ['S4f'], 'S4!A261: missing S4f')
+    header = ['Dataset'] + [f'{family} AUC {method}'
+                            for family in ('Rare', 'Common')
+                            for method in (S, F, 'Rotation')]
+    block = table(4, 264, 270, 7)
+    require(len(rows) == 6 and len(block) == 7, 'S4f: expected six datasets and a header')
+    require([' '.join(str(x).split()) for x in block[0]] == header,
+            'S4f: check the family and method labels in S4!A264:G264')
+    for i, (expected, saved) in enumerate(zip(rows, block[1:], strict=True), 265):
+        require(saved[0] == expected[0], f'S4f S4!A{i}: expected {expected[0]}, got {saved[0]}')
+        for col, metric, value, ref in zip('BCDEFG', header[1:], saved[1:], expected[1:], strict=True):
+            label = f'S4f S4!{col}{i} ({saved[0]}, {metric})'
+            require(type(value) in (int, float) and np.isfinite(value) and 0 <= value <= 1,
+                    f'{label}: expected a numeric AUC. Check the workbook formula cache.')
+            require(abs(value - ref) <= 1e-10,
+                    f'{label}: workbook {value!r}, reconstructed {float(ref)!r}')
+    print('S4f: 36/36 AUCs, method labels and dataset order verified against S4!A264:G270.')
 

@@ -24,7 +24,7 @@ Do not substitute a GitHub source ZIP or the v1.1.0 release assets.
 [The pinned SHA-256](supplement.sha256) identifies the exact archive.
 Use the revision linked in Data access for both this directory and
 [Code 2](../figures/README.md). Keep the original ZIP intact for the
-Table 1 checks. A ZIP from another revision may fail verification even
+Table S4f checks. A ZIP from another revision may fail verification even
 if only the documentation changed.
 Use a fresh environment (tested with Python 3.14.4 on Windows). Substitute
 your local paths; the destination must not exist.
@@ -57,7 +57,7 @@ Neither is a substitute for the current supplemental inputs.
 
 ## Blood cohort
 
-To check the archived blood results and Table 1, run
+To check the archived blood results and all 36 AUCs in Supplemental Table S4f, run
 [`checks.py` in Code 2](../figures/README.md#reconstruct-the-table-and-redraw-the-panels).
 Use `blood.py` there for Figure S7. Neither step needs the expression object.
 The following steps concern source provenance and full reanalysis only.

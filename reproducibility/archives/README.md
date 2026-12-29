@@ -17,7 +17,7 @@ each README.txt for dependencies. For an alternative that checks the
 public sources before combining them with the inputs, see the
 [ranking guide](../replay/README.md) and [figure guide](../figures/README.md).
 
-For Table 1, the blood analysis checks and Figure S7, put the intact
+For Supplemental Table S4f, the blood analysis checks and Figure S7, put the intact
 `Supplemental_Code_1.zip` and `Supplemental_Data_1.zip` beside the
 article's **Supplemental Tables S1-S5** workbook. Name the workbook
 `Supplemental_Tables_S1-S5.xlsx`. From the extracted figure directory run
@@ -27,11 +27,13 @@ python -B checks.py /path/to/inputs
 python -B blood.py /path/to/inputs
 ```
 
-These checks reconstruct 36 AUCs without a manuscript file. With a PDF,
-compare `output/Table1.tsv` to Table 1 manually. If the editable manuscript
-is available, the optional Word check also compares the printed values.
-`Replication failed` refers to the prespecified blood criterion, not a
-software error. No original mapping, new simulation or timing run is needed.
+Use the original article workbook with S4f, not the v1.1.0 workbook.
+`checks.py` verifies all 36 reconstructed AUCs against the cached values in
+`S4!B265:G270` (absolute tolerance 1e-10), along with the dataset and
+method labels. Success prints `S4f: 36/36` and writes `output/Table_S4f.tsv`.
+No Word file or PDF is read. A mismatch stops execution. The blood cohort
+did not meet the prespecified replication criteria; this is a study result.
+No original mapping, new simulation or timing run is needed.
 
 The [data credits](../../DATA_CREDITS.md) apply to the atlas-derived
 material. The plotting inputs reuse previously released public atlas
