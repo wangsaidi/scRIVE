@@ -12,13 +12,14 @@ This source package pairs the frozen scRIVE 1.1.0 algorithm with the companion m
 by Saidi Wang, Yongle Cheng, Zhihui Sun, Chunrong Wu, Jiayuan Yan and Di Jiao.
 The article companion is not a new ranking method or a replacement for the v1.1.0 release assets.
 
-For the current article, begin with the [reviewer guide](reproducibility/figures/README.md).
+For the current article, start with the [three downloadable archives](reproducibility/archives/README.md)
+and the [reviewer guide](reproducibility/figures/README.md).
 Use both directories from the same commit linked in Data access. Match the
 original ZIPs against the [Code 1 checksum](reproducibility/replay/supplement.sha256)
 and [Code 2 checksum](reproducibility/figures/supplement.sha256) before starting.
 Code 1 replays the fixed-group analyses. Code 2 checks the blood results and
-Table 1 and redraws Figure S7. The two older commits cited in the ZIPs
-identify historical snapshots, not the checksums for this pair.
+Table 1 and redraws Figure S7. Each revision checks its own pair of ZIPs.
+Use the revision in the paper, not a moving branch or the v1.1.0 tag.
 
 ## Install and run
 
@@ -69,6 +70,7 @@ For method constants and provenance see the [method lock](provenance/scrive_meth
 | Work through the example and inspect the certificate | [Worked tutorial](docs/TUTORIAL.zh-CN.md) |
 | Locate the original atlas, DOI, version and file checksum | [Dataset registry](reproducibility/datasets.tsv) |
 | Check the current source, replay with Supplemental Code 1, or inspect GSE206265 | [Replay guide](reproducibility/replay/README.md) |
+| Download fixed inputs, plotting sources and aggregate outcomes | [Reproduction archives](reproducibility/archives/README.md) |
 | Read the earlier edition's supplementary tables | [Earlier workbook](reproducibility/article/Supplementary_Tables_S1-S5.xlsx) |
 | Check Table 1 or redraw Figures 2-7 and S1-S7 with Supplemental Code 2 | [Figure guide](reproducibility/figures/README.md) |
 | Replay four real queues, check Table S3b, redraw the earlier plates or check that edition's Supplementary Data 1 | [Earlier article guide](reproducibility/article/README.md) |

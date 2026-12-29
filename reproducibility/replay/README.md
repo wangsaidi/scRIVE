@@ -18,12 +18,14 @@ donor schedules, derived group inputs, results or manuscript files.
 
 ## Replay with the matching supplement
 
-Use the original **Supplemental_Code_1.zip** from the authors or article
-supplements, not a GitHub source ZIP and not the v1.1.0 release assets.
+Download [Supplemental_Code_1.zip](../archives/Supplemental_Code_1.zip)
+from the [archive directory](../archives/README.md) at this revision.
+Do not substitute a GitHub source ZIP or the v1.1.0 release assets.
 [The pinned SHA-256](supplement.sha256) identifies the exact archive.
-Use the same Git revision for [Code 2](../figures/README.md). The earlier
-[replay snapshot](https://github.com/wangsaidi/scRIVE/tree/4df67c731f02a0e18580ad39af1baf2fd701c8b9/reproducibility/replay)
-has the same analysis sources but checks an older ZIP.
+Use the revision linked in Data access for both this directory and
+[Code 2](../figures/README.md). Keep the original ZIP intact for the
+Table 1 checks. A ZIP from another revision may fail verification even
+if only the documentation changed.
 Use a fresh environment (tested with Python 3.14.4 on Windows). Substitute
 your local paths; the destination must not exist.
 

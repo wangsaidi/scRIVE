@@ -3,8 +3,8 @@
 This snapshot contains all 54 Python files, the dependency list, license
 and data credits from the matching Supplemental Code 2. It covers the
 Table 1 checks, Figures 2 through 7 and Supplemental Figures S1 through S7.
-The conceptual Figure 1 files, source tables and other inputs remain in
-the supplement. They are not part of this source snapshot.
+The [archives](../archives/README.md) contain the input tables and the
+illustrative profiles for Figure 1, not the original schematic artwork.
 
 Use [Supplemental Code 1](../replay/README.md) for the fixed-group replay
 and GSE206265 analysis. The seven v1.1.0 assets are from an earlier edition
@@ -24,17 +24,18 @@ and do not replace the supplements below.
   measurements in Table S5h are archived observations, not reproducible
   wall-clock targets.
 
-The [earlier Code 2 snapshot](https://github.com/wangsaidi/scRIVE/tree/64039e54dd02b725afc17cca08a9edf99b74dee8/reproducibility/figures)
-checks an older pair of archives. This revision matches the updated README
-files and binds the reconstruction to the current [Code 1 ZIP](../replay/supplement.sha256).
-The analysis, numeric checks and plotting methods are unchanged.
+Use the revision linked in Data access. The reconstruction checks the
+original [Code 1 ZIP](../replay/supplement.sha256) from the same submission.
+A ZIP from another revision may fail verification even if only the
+documentation changed.
 
 ## Check the sources
 
 From this directory, run `python -B prepare.py` to verify the 57 files against
 [sources.sha256](sources.sha256). No data or network connection is needed.
-For a full run, obtain the original ZIP matching [supplement.sha256](supplement.sha256)
-from the accompanying materials. Do not repackage it.
+For a full run, download [Supplemental_Code_2.zip](../archives/Supplemental_Code_2.zip)
+from this revision and match it against [supplement.sha256](supplement.sha256).
+Do not repackage it.
 
 ```text
 python -B prepare.py /path/to/Supplemental_Code_2.zip /new/scrive-figures
@@ -50,8 +51,9 @@ with derived material.
 
 ## Reconstruct the table and redraw the panels
 
-Place the original `Supplemental_Code_1.zip`, `Supplemental_Data_1.zip`
-and `Supplemental_Tables_S1-S5.xlsx` together in a local input directory.
+Place the original `Supplemental_Code_1.zip` and `Supplemental_Data_1.zip`
+from the [archives](../archives/README.md) beside the article's
+`Supplemental_Tables_S1-S5.xlsx` in a local input directory.
 Include `scRIVE_Genome_Research.docx` there to compare the printed Table 1
 as well. Without Word the numerical checks still run and report the omission.
 From the prepared directory, in a fresh environment, run
