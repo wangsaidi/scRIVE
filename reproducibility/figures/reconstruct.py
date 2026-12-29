@@ -29,7 +29,7 @@ def area(n,ranks):
 
 def oral_row(folder,oral,table):
     archive=folder/'Supplemental_Code_1.zip'
-    require(hashlib.sha256(archive.read_bytes()).hexdigest()=='4c445179b6a168b0c4de501c4c7bdb1ca78b16d84ade768e67869fcb47183d2a',
+    require(hashlib.sha256(archive.read_bytes()).hexdigest()=='83f91fbbc62b2f8c00f4801eac8163ed002b678b67828a525aa6a56909cf44a3',
             'Code 1 must be the unmodified archive cited in Data access')
     folds={}
     with ZipFile(archive) as code:

@@ -13,8 +13,12 @@ by Saidi Wang, Yongle Cheng, Zhihui Sun, Chunrong Wu, Jiayuan Yan and Di Jiao.
 The article companion is not a new ranking method or a replacement for the v1.1.0 release assets.
 
 For the current article, begin with the [reviewer guide](reproducibility/figures/README.md).
-Use the unchanged Code 1 archive for replay and Code 2 for Table 1 and Figure S7.
-The title and repository status recorded in Code 1 refer to an earlier draft.
+Use both directories from the same commit linked in Data access. Match the
+original ZIPs against the [Code 1 checksum](reproducibility/replay/supplement.sha256)
+and [Code 2 checksum](reproducibility/figures/supplement.sha256) before starting.
+Code 1 replays the fixed-group analyses. Code 2 checks the blood results and
+Table 1 and redraws Figure S7. The two older commits cited in the ZIPs
+identify historical snapshots, not the checksums for this pair.
 
 ## Install and run
 

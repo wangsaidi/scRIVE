@@ -13,7 +13,7 @@ and do not replace the supplements below.
 ## Which check to run
 
 - For fixed-group replay, use `replay.py all` in Supplemental Code 1.
-  Its historical README predates the public blood scripts.
+  Use the Code 1 and Code 2 directories from the same commit.
 - For the gene screen and paired simulations, run `check_evidence.py` in
   Supplemental Data 1. This checks file digests but does not recompute
   the blood results.
@@ -24,10 +24,10 @@ and do not replace the supplements below.
   measurements in Table S5h are archived observations, not reproducible
   wall-clock targets.
 
-The previous [figure source snapshot](https://github.com/wangsaidi/scRIVE/tree/41278ed2ca128b8f53769902e0042da733bdfbf4/reproducibility/figures)
-matches the previous Code 2 archive only. This version revises typography
-and spacing in Figures 6 and 7 and corrects the panel index and instructions.
-The ranking implementation, analytical inputs and numeric checks are unchanged.
+The [earlier Code 2 snapshot](https://github.com/wangsaidi/scRIVE/tree/64039e54dd02b725afc17cca08a9edf99b74dee8/reproducibility/figures)
+checks an older pair of archives. This revision matches the updated README
+files and binds the reconstruction to the current [Code 1 ZIP](../replay/supplement.sha256).
+The analysis, numeric checks and plotting methods are unchanged.
 
 ## Check the sources
 

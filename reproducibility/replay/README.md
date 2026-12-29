@@ -21,6 +21,9 @@ donor schedules, derived group inputs, results or manuscript files.
 Use the original **Supplemental_Code_1.zip** from the authors or article
 supplements, not a GitHub source ZIP and not the v1.1.0 release assets.
 [The pinned SHA-256](supplement.sha256) identifies the exact archive.
+Use the same Git revision for [Code 2](../figures/README.md). The earlier
+[replay snapshot](https://github.com/wangsaidi/scRIVE/tree/4df67c731f02a0e18580ad39af1baf2fd701c8b9/reproducibility/replay)
+has the same analysis sources but checks an older ZIP.
 Use a fresh environment (tested with Python 3.14.4 on Windows). Substitute
 your local paths; the destination must not exist.
 
@@ -28,6 +31,7 @@ your local paths; the destination must not exist.
 python -m pip install -r blood-requirements.txt
 python -B prepare.py /path/to/Supplemental_Code_1.zip /path/to/new-replay
 cd /path/to/new-replay
+python -B check_files.py
 python -B replay.py all
 ```
 
@@ -50,6 +54,11 @@ The [previous article edition](../article/) has older tables and artwork.
 Neither is a substitute for the current supplemental inputs.
 
 ## Blood cohort
+
+To check the archived blood results and Table 1, run
+[`checks.py` in Code 2](../figures/README.md#reconstruct-the-table-and-redraw-the-panels).
+Use `blood.py` there for Figure S7. Neither step needs the expression object.
+The following steps concern source provenance and full reanalysis only.
 
 Read the [local protocol](GR_GSE206265/protocol.md) and the
 [recorded bindings](GR_GSE206265/GR1.lock.json). The protocol is not a
