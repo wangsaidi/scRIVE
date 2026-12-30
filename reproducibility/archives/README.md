@@ -6,6 +6,13 @@ from a checkout of that revision. Check [SHA-256 sums](SHA256SUMS.txt).
 The filenames are used by the scripts. These are repository downloads,
 not numbered journal supplements or the seven older v1.1.0 release assets.
 
+**Supplemental Table S5b** has its own [offline audit and per-run records](S5b/README.md).
+Download the [script](S5b/verify_s5b.py) and [records](S5b/S5b_records.zip)
+together. Run `python -B verify_s5b.py` from their directory. Add
+`--workbook /path/to/Supplemental_Tables_S1-S5.xlsx` to compare all eight
+criteria with the article workbook. This check does not use the three ZIPs
+below. It reproduces the negative stress-test outcome (six of eight passed).
+
 | Download | What to run after extraction |
 | --- | --- |
 | [Fixed groups and ranking](Supplemental_Code_1.zip) | `python -B check_files.py`, then `python -B replay.py all` |

@@ -14,6 +14,8 @@ The article companion is not a new ranking method or a replacement for the v1.1.
 
 For the current article, start with the [three downloadable archives](reproducibility/archives/README.md)
 and the [reviewer guide](reproducibility/figures/README.md).
+For Supplemental Table S5b, the [standalone stress-test audit](reproducibility/archives/S5b/README.md)
+checks all eight criteria using 4,040 archived method runs.
 Use both directories from the same commit linked in Data access. Match the
 original ZIPs against the [Code 1 checksum](reproducibility/replay/supplement.sha256)
 and [Code 2 checksum](reproducibility/figures/supplement.sha256) before starting.
