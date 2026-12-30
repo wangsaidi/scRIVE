@@ -1,4 +1,4 @@
-"""Author review V2, all dimensions in mm. A and B use the previous drawing functions unchanged."""
+"""Cardiac atlas plate, including the fold-specific regional shifts in B. Units are mm."""
 from inputs import here,base,v,checks,json,pd,np
 import draw as ad
 from draw import (L,R,deep,blue,pos,green,purple,statecolors,mid,ink,guide,grey,empty,bg,

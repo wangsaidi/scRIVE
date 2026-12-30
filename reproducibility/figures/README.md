@@ -77,3 +77,14 @@ mismatched values cause a nonzero exit. The negative blood replication
 result is a study outcome, not a software error. Outputs are written
 locally under `output/` and in the figure subdirectories.
 
+## Figure 4B
+
+In the prepared directory, run `python -B figures.py 4` to produce
+`output/Figure4.pdf` and `output/Figure4B_fold_pairs.tsv`. No prior figure
+or manuscript is used. The table contains 28 state-fold pairs with the
+regional counts, denominators, shares and signed differences in percentage
+points. For each state the bar identifies the site with the largest absolute
+change in mean share (selected minus evaluated, equal fold weights).
+The four heatmap tiles show changes at that same site. Plus and minus
+indicate direction, not significance. An open circle marks an observed zero.
+

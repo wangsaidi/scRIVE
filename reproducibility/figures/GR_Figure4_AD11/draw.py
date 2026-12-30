@@ -1,6 +1,7 @@
 """Single AD11 comparison. All dimensions are millimetres at the approved trim."""
 from prepare import *
-from panels_ab import heart,POS
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Circle
 sys.path.insert(0,str(root/'GR_Figure2_choices'))
 from style import Plate,plt,Rectangle,Polygon,fitz,P,wash,require_matplotlib_panel_alignment
 sys.path.remove(str(root/'GR_Figure2_choices'))
@@ -65,24 +66,78 @@ def recurrent(p):
         assert sum(len(pc.get_offsets()) for pc in ax.collections)==9456+len(v.pools[m])
         p.text(cx,27.47,f'{sum(v.af[:,m]==4)}/33',8.65,True,deep if not m else ink)
         p.text(cx,30.97,f'{sum(v.af[:,m]>0)}/33',8.1,False,mid)
-def anatomy(p):
-    x0=8.7;w=19.85;h=w*1.16/.95;y0=62.59
-    a=p.ax(x0,y0,w,h)
-    heart(a)
-    for j,((u,w0),(x,end)) in enumerate(zip(POS,[(28.8,69.10),(9.15,69.95),(28.8,77.82),(9.15,76.7),(9.15,83.79),(28.8,85.71)])):
-        a.scatter(u,w0,s=25,c=sites[j],ec='white',lw=.55,zorder=5)
-        xx=x0+w*(u-.04)/.95;yy=y0+h*(1.17-w0)/1.16
-        d=np.array([x-xx,end-yy]);d/=np.linalg.norm(d)
-        p.rule(xx+d[0]*1.18,yy+d[1]*1.18,x,end,mid,.49)
-        p.text(x+(.55 if x>20 else -.55),end,v.sites[j],8.1,True,ha='left' if x>20 else 'right')
+def regional_pairs():
+    """Use the site of the largest absolute mean change, not a new site per fold."""
+    groups = ['evaluated', 'scRIVE qualifying']
+    idx = pd.MultiIndex.from_product([v.states, v.folds, groups, v.sites],
+                                     names=['state', 'unit', 'population', 'region'])
+    data = v.bt.set_index(idx.names, verify_integrity=True).loc[idx]
+    counts = data.cells.to_numpy().reshape(7, 4, 2, 6)
+    totals = counts.sum(axis=-1)
+    assert (totals > 0).all()
+    np.testing.assert_array_equal(data.total_cells, np.repeat(totals, 6))
+    pct = 100.0 * counts / totals[..., None]
+    np.testing.assert_allclose(pct.mean(axis=1), v.avg, atol=1e-11, rtol=0)
+    delta = v.avg[:, 1] - v.avg[:, 0]
+    sites_by_state = np.abs(delta).argmax(axis=1)
+    rows = []
+    for i, k in enumerate(sites_by_state):
+        for j, fold in enumerate(v.folds):
+            rows.append([v.states[i], v.sites[k], fold,
+                         counts[i,j,0,k], totals[i,j,0], counts[i,j,1,k], totals[i,j,1],
+                         *pct[i,j,:,k], pct[i,j,1,k] - pct[i,j,0,k], *v.avg[i,:,k], delta[i,k]])
+    columns = ('state region fold all_at_site all_in_state selected_at_site selected_in_state '
+               'all_pct selected_pct shift_pp mean_all_pct mean_selected_pct mean_shift_pp')
+    table = pd.DataFrame(rows, columns=columns.split())
+    shifts = table.shift_pp.to_numpy().reshape(7, 4)
+    np.testing.assert_allclose(shifts.mean(axis=1), delta[np.arange(7), sites_by_state],
+                               atol=1e-11, rtol=0)
+    (root/'output').mkdir(exist_ok=True)
+    table.to_csv(root/'output/Figure4B_fold_pairs.tsv', sep='\t', float_format='%.12g', index=False)
+    return sites_by_state, shifts
+
+
+def fold_heatmap(p, shifts):
+    """Fold-specific percentage-point changes, with signs redundant to colour."""
+    assert np.isfinite(shifts).all() and np.abs(shifts).max() <= 50
+    ax = p.ax(2.85, 60.68, 33, 30.02)
+    ax.set(xlim=(2.85, 35.85), ylim=(90.70, 60.68))
+
+    def tile(x,y,w,h,d):
+        t = abs(d) / 50
+        colour = (1-t)*np.array(to_rgb('#EDF1F2')) + t*np.array(to_rgb(green if d>0 else purple))
+        ax.add_patch(Rectangle((x,y), w, h, lw=0, fc=colour))
+
+    def stroke(x,y,u,w,c):
+        ax.plot([x,u], [y,w], color=c, lw=.88, solid_capstyle='butt')
+
+    p.text(L,62.89,'−50',col=mid,ha='left')
+    p.text(35.13,62.89,'+50 pp',col=mid,ha='right')
+    for k in range(11):
+        tile(9.36+k*1.385,62.08,1.39,1.62,(k-5)*10)
+    for j in range(4):
+        x = L + 4 + 8*j
+        p.text(x,66.33,'F'+str(j+1),8.1,True,mid)
+        for i,d in enumerate(shifts[:,j]):
+            y = 69.65 + 3.14*i
+            tile(x-3.78,y-1.385,7.56,2.77,d)
+            if d == 0:
+                ax.add_patch(Circle((x,y),.41,fc='none',ec=mid,lw=.78))
+            else:
+                sign = ('#24582F' if d>0 else '#66296D') if abs(d)<27 else '#15291C'
+                stroke(x-.67,y,x+.67,y,sign)
+                if d>0:
+                    stroke(x,y-.67,x,y+.67,sign)
+
+
 def regional(p):
     p.head(1,56.99)
     for idx,q in enumerate([5,25,50,80]):
         x=108.8+13.52*idx
         p.dot(x,56.99,mid,9.6*np.sqrt(q/100))
         p.text(x+2.55,56.99,f'{q}%',ha='left')
-    anatomy(p)
-    p.text(18.95,89.18,'Sampling sites',8.1,True)
+    site_index, shifts = regional_pairs()
+    fold_heatmap(p, shifts)
     cx0=[75.75,110.9]
     for i,label in enumerate(['All evaluated','scRIVE selected']):
         p.text(cx0[i],62.89,label,8.35,True,deep if i else ink)
@@ -101,7 +156,7 @@ def regional(p):
         p.dot(37.91,y,states[j],4.33)
         p.text(58.84,y,name,8.1,False,ink,'right')
         diff=v.avg[j,1]-v.avg[j,0]
-        index=abs(diff).argmax();u=diff[index]
+        index=site_index[j];u=diff[index]
         p.text(132.90,y,v.sites[index],8.1,True)
         p.rule(140.59,y,140.59+.344*u,y,green if u>0 else purple,3.27)
         p.text(R-.22,y,f'{u:+.1f}',8.1,True,ink,'right')
